@@ -1,27 +1,54 @@
 <!doctype html>
 <html lang="uk">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Раки та Риба · Одеса</title>
-<link rel="stylesheet" href="./style.css">
-<script defer src="./preview.js"></script>
-<script defer src="./app.js"></script>
-<header><div class="logo">РАКИ <i>та</i> РИБА</div><span>Одеса &nbsp; / &nbsp; Самовивіз</span><button id="bag"><svg width="19" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7H18L20 20H2Z M7 9V6a4 4 0 018 0V9"/></svg> Кошик <b id="badge">0</b></button></header>
-<main>
+<meta name="robots" content="noindex">
+<title>Раки та Риба — раки, риба й морепродукти в Одесі</title>
+<link rel="stylesheet" href="./style.css?v=2">
+<script defer src="./preview.js?v=2"></script>
+<script defer src="./app.js?v=2"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 6.7 6.4-.4 12 6.1 17.6-.4 26 6.7 20.2 13Z"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="basket" viewBox="0 0 24 24"><path d="M4 8H20L21 21H3Z M8 10V6a4 4 0 018 0V10"/></symbol>
+</defs></svg>
+<header><div class="wrap row">
+<a href="#home" class="logo" aria-label="Раки та Риба, головна"><svg viewBox="0 0 50 50"><g fill="currentColor" stroke="none"><path id="claw" d="M17 2Q1 6 3 21Q4 29 15 28L21 33 20 26Q27 19 17 10L14 19Q10 12 17 2"/><use href="#claw" transform="translate(50 0) scale(-1 1)"/><path d="M25 19Q17 23 20 34H30Q33 23 25 19M20 36H30L29 40H21ZM22 42L16 47 25 46 34 47 28 42Z"/></g><path d="M24 20 21 5M26 20 29 5M12 36 20 31M38 36 30 31"/></svg>РАКИ <i>та</i> РИБА</a>
+<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+<div class="row actions">
+<button id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
+<button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
+<button id="bag"><svg><use href="#basket"/></svg> <span>Кошик</span> <b id="badge">0</b></button>
+<button id="toggle" aria-label="Навігація" aria-expanded="false">☰</button></div>
+</div></header>
+<main class="wrap" id="home">
 <section class="hero">
-<img src="./crayfish.jpg" alt="Варені раки з кропом та лимоном">
-<div><small>ОДЕСА &nbsp; • &nbsp; ДЕМО-МЕНЮ</small><h1>Варені<br><em>раки</em></h1>
-<p>Виберіть рецепт, розмір і вагу.<br>Готуємо під замовлення.</p></div>
+<div class="eyebrow">ОДЕСА &nbsp; / &nbsp; РАКИ ТА МОРЕПРОДУКТИ</div>
+<h1>Гарячі раки<br><em>до вашого столу</em></h1>
+<p>Класичні з кропом, ніжні вершкові чи гострі том ям.<br>Готуємо під ваше замовлення.</p>
+<a class="primary" href="#boiled">Вибрати раків <span>→</span></a>
 </section>
-<section class="config">
-<div class="row"><h2>Ваше замовлення</h2></div>
-<h3>01 &nbsp; Рецепт</h3><div class="options" id="recipes"></div><p id="info">Завантажуємо меню…</p>
-<h3>02 &nbsp; Розмір</h3><div class="options" id="sizes"></div>
-<div class="row qty"><div><h3>03 &nbsp; Вага</h3><small id="limit"></small></div><div class="step"><button id="less" aria-label="Зменшити вагу">−</button><strong id="kg"></strong><button id="more" aria-label="Збільшити вагу">+</button></div></div>
-<div class="row buy"><div><strong id="price">—</strong><small id="rate"></small></div><button class="primary" id="add" disabled>У кошик &nbsp; ↗</button></div>
-<div role="alert" id="notice"></div>
+<section id="catalog">
+<div class="row"><h2 id="heading">Наше меню</h2><label><svg><use href="#lens"/></svg><input id="query" type="search" placeholder="Пошук у меню" aria-label="Знайти товар"></label></div>
+<div id="filters"></div><div id="grid"></div>
 </section>
+<section id="delivery"><h2>Доставка й оплата</h2><div class="services">
+<article><small>01 / ОДЕСА</small><h3>Самовивіз</h3>Узгодьте час із менеджером. Заберіть замовлення й розрахуйтеся готівкою.</article>
+<article><small>02 / МІСТОМ</small><h3>Доставка на таксі</h3>Вартість і час залежать від адреси. Менеджер погодить їх з вами до відправлення.</article>
+<article><small>03 / УКРАЇНА</small><h3>Нова пошта</h3>Відправляємо за передоплатою. Уточніть у менеджера, які товари доступні для вашого міста.</article>
+</div></section>
+<section id="about"><h2>Раки та Риба</h2><p>Ми в Одесі. Уже п’ять років варимо раків під замовлення. Обирайте розмір за кількістю штук у кілограмі. Якщо хочете приготувати їх самі, у меню є й живі раки.</p><a href="#live">Переглянути живих раків →</a></section>
 </main>
-<footer>Демо · Замовлення зберігаються лише у вашому браузері &nbsp; · &nbsp; Ціни й наявність тестові. Оплата та відправлення вимкнені. <button id="last" hidden>Моє замовлення</button></footer>
+<footer id="contacts"><div class="wrap"><div class="row"><h2>Контакти</h2><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a></div><p>Одеса, Україна</p><button id="last" hidden>Моє замовлення</button><hr>Демоверсія · Ціни та наявність тестові. Кошик і замовлення залишаються у браузері. Оплата вимкнена.</div></footer>
+<dialog id="product" aria-labelledby="productName">
+<button id="exit" aria-label="Закрити">×</button><img id="detail" alt="">
+<div class="inside"><h2 id="productName"></h2><p id="info"></p>
+<div id="sizeBlock"><h3>Розмір</h3><div id="sizes"></div></div>
+<div class="row qty"><div><h3>Вага</h3><small id="limit"></small></div><div class="step"><button id="less" aria-label="Зменшити вагу">−</button><strong id="kg"></strong><button id="more" aria-label="Збільшити вагу">+</button></div></div>
+<div class="row buy"><div><strong id="price">—</strong><small id="rate"></small></div><button class="primary" id="add" disabled>У кошик</button></div>
+<div role="alert" id="notice"></div></div></dialog>
 <dialog id="drawer"><div class="row"><h2 id="title">Кошик</h2><button id="close" aria-label="Закрити">×</button></div><div id="content"></div><p role="alert" id="error"></p></dialog>
-</html>
+</body></html>
