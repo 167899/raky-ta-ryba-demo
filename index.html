@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Раки та Риба · Одеса</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./preview.js"></script>
+<script defer src="./app.js"></script>
+<header><div class="logo">РАКИ <i>та</i> РИБА</div><span>Одеса &nbsp; / &nbsp; Самовивіз</span><button id="bag"><svg width="19" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7H18L20 20H2Z M7 9V6a4 4 0 018 0V9"/></svg> Кошик <b id="badge">0</b></button></header>
+<main>
+<section class="hero">
+<img src="./crayfish.jpg" alt="Варені раки з кропом та лимоном">
+<div><small>ОДЕСА &nbsp; • &nbsp; ДЕМО-МЕНЮ</small><h1>Варені<br><em>раки</em></h1>
+<p>Виберіть рецепт, розмір і вагу.<br>Готуємо під замовлення.</p></div>
+</section>
+<section class="config">
+<div class="row"><h2>Ваше замовлення</h2></div>
+<h3>01 &nbsp; Рецепт</h3><div class="options" id="recipes"></div><p id="info">Завантажуємо меню…</p>
+<h3>02 &nbsp; Розмір</h3><div class="options" id="sizes"></div>
+<div class="row qty"><div><h3>03 &nbsp; Вага</h3><small id="limit"></small></div><div class="step"><button id="less" aria-label="Зменшити вагу">−</button><strong id="kg"></strong><button id="more" aria-label="Збільшити вагу">+</button></div></div>
+<div class="row buy"><div><strong id="price">—</strong><small id="rate"></small></div><button class="primary" id="add" disabled>У кошик &nbsp; ↗</button></div>
+<div role="alert" id="notice"></div>
+</section>
+</main>
+<footer>Демо · Замовлення зберігаються лише у вашому браузері &nbsp; · &nbsp; Ціни й наявність тестові. Оплата та відправлення вимкнені. <button id="last" hidden>Моє замовлення</button></footer>
+<dialog id="drawer"><div class="row"><h2 id="title">Кошик</h2><button id="close" aria-label="Закрити">×</button></div><div id="content"></div><p role="alert" id="error"></p></dialog>
+</html>
