@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--red:#df391d;--ink:#1d211e;--line:#e4e3dc}
+:root{--red:#cc1517;--ink:#1d211e;--line:#e4e3dc}
 body{margin:0;background:#f8f7f2;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .wrap{width:min(1320px,92%);margin:auto}
 a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none;padding:0}
@@ -10,16 +10,16 @@ svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:r
 .row{justify-content:space-between}
 header{position:sticky;top:0;background:#f8f7f2f7;z-index:4;backdrop-filter:blur(8px)}
 header .wrap{height:84px}
-.logo{font-size:24px;letter-spacing:-1.1px;gap:5px;font-weight:950;white-space:nowrap}
-.logo i{font:italic bold 22px Georgia;color:var(--red)}
-.logo svg{width:46px;height:46px;color:var(--red)}
+.logo{font-size:24px;letter-spacing:-1.1px;gap:5px;font-weight:850;white-space:nowrap}
+
+
 nav{font-size:15px;font-weight:600;gap:clamp(16px,2.3vw,38px)}
 nav a:hover,.actions>button:hover,#about a{color:var(--red)}
 .actions{gap:20px}#toggle{display:none}
 #bag,.primary{background:var(--red);color:white;font-weight:700;border-radius:50px;gap:10px;padding:13px 20px;width:fit-content}
 #bag{background:var(--ink);font-size:14px;padding:11px 17px}
 #bag b{border-radius:50%;background:#fff;color:var(--ink);min-width:21px}
-#bag:hover,.primary:hover{background:#bf2f14;color:white}
+#bag:hover,.primary:hover{background:#ab1012;color:white}
 .hero{background:linear-gradient(90deg,#100e0bee,transparent 72%),url(hero.jpg) center/cover;color:#fff;border-radius:26px;padding:clamp(33px,3.3vw,56px) 5%}
 .eyebrow{font-size:11px;font-weight:750;color:#ffb497;letter-spacing:2px}
 h1,h2,h3,p{margin:0}
@@ -82,12 +82,12 @@ dialog small{display:block;margin-top:4px}
 #notice,#error{color:var(--red);font-size:14px}
 #notice:empty,#error:empty{display:none}
 @media(max-width:1100px){#grid{grid-template-columns:repeat(3,1fr)}nav{font-size:13px}.actions{gap:12px}}
-@media(max-width:940px){
+@media(max-width:980px){
 #toggle{display:block;font-size:24px}nav{display:none}header.expanded nav{display:grid;position:absolute;top:100%;left:0;width:100%;background:#f8f7f2;padding:15px 5% 28px;font-size:17px}
 #grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:1fr;gap:10px}
 .hero p{max-width:330px}.hero br{display:block}}
 @media(max-width:620px){
-.wrap{width:93%}header .wrap{height:66px}.logo{font-size:18px;gap:3px}.logo svg{width:32px;height:34px}.logo i{font-size:17px}
+.wrap{width:93%}header .wrap{height:66px}.logo{font-size:clamp(14px,4.5vw,19px);gap:4px}.logo img{width:40px;height:40px}
 .actions{gap:11px}#bag span,#searchBtn{display:none}#bag{padding:8px 10px;gap:6px}
 .hero{padding:24px 19px;border-radius:18px;background:linear-gradient(90deg,#0a0805ec,#160e0660 85%),url(hero.jpg) 63% center/cover}
 .eyebrow{font-size:9px;letter-spacing:1.2px}h1{font-size:clamp(35px,9.5vw,52px);margin:15px 0}
