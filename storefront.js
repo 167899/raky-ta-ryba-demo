@@ -215,7 +215,7 @@ function card(v){
   const choose=document.createElement('a')
   choose.href=link(v)
   choose.className='choose'
-  choose.innerHTML='<img src="'+v.image+'" alt=""><div class="copy"><h3>'+v.title+'</h3><p'+(v.category==='live'?' style="display:block"':'')+'>'+v.description+'</p><div class="row"><strong>'+(v.category==='boiled'?'від ':'')+money(v.priceKopPerKg)+' <small>/ кг</small></strong><span>Вибрати +</span></div></div>'
+  choose.innerHTML='<img src="'+v.image+'" alt=""><div class="copy"><h3>'+v.title+'</h3><p'+(v.category==='live'?' style="display:block"':'')+'>'+v.description+'</p><div class="row"><strong>'+(v.category==='boiled'?'від ':'')+money(v.priceKopPerKg)+' <small>/ кг</small></strong><span>Замовити</span></div></div>'
   const heart=button('',()=>toggleFav(v))
   heart.className='heart'
   heart.innerHTML='<svg><use href="#heart"/></svg>'

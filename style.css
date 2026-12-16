@@ -39,12 +39,12 @@ label:focus-within{border-color:var(--red)}
 #filters button:hover,#sizes button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 #grid,.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 article{border-radius:20px;background:white;overflow:hidden;position:relative}
-.choose{display:block;width:100%;text-align:left;height:100%}
-.choose img{width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
-.copy{padding:20px}
+.choose{display:flex;flex-direction:column;width:100%;text-align:left;height:100%}
+.choose img{flex:none;width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
+.copy{padding:20px;display:flex;flex-direction:column;flex:1 auto}
 h3{font-size:22px;line-height:1.2;letter-spacing:-.04em}
 .copy p,#info{color:#63645e;font-size:14px;margin:9px 0 18px;min-height:42px}
-.copy .row{gap:4px;font-size:18px;letter-spacing:-.035em}
+.copy .row{margin-top:auto;gap:4px;font-size:18px;letter-spacing:-.035em}
 .copy span{font-size:14px;color:var(--red);font-weight:700}
 .choose:hover .copy span{text-decoration:underline}
 .choose:hover img{filter:brightness(1.09)}
@@ -95,7 +95,7 @@ dialog small{display:block;margin-top:4px}
 #catalog{margin-top:26px}#catalog>.row{gap:8px}h2{font-size:27px}label{padding:7px 10px}label svg{width:17px}input{width:25vw;font-size:13px}
 #filters{gap:6px;margin:15px 0}#filters button{font-size:13px;padding:7px 12px}
 #grid{gap:10px}article{border-radius:14px}.choose img{aspect-ratio:1.14}.copy{padding:12px}
-.copy h3{font-size:17px}.copy p{display:none}.copy .row{display:block;font-size:16px;margin-top:9px}
+.copy h3{font-size:17px}.copy p{display:none}.copy .row{display:block;font-size:16px;padding-top:9px}
 .copy span{display:block;background:#ffede6;border-radius:10px;text-align:center;padding:8px 0;margin-top:12px}
 .heart{height:30px;width:30px;right:7px;top:7px}.heart svg{width:16px}
 .inside,dialog{padding:18px}#sizes button{font-size:13px}dialog small{font-size:11px}
