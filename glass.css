@@ -90,4 +90,4 @@ html:not([data-theme=dark]) #drawer>.row{background:#fffcf7}
 html:not([data-theme=dark]) #dock b{background:var(--ink);color:white}
 html:not([data-theme=dark]) .socials a[aria-disabled]{color:#817973}
 html:not([data-theme=dark]) .footnote{border-color:var(--line)}
-html:not([data-theme=dark]) #catalog #filters{background:rgba(255,253,249,.78);backdrop-filter:blur(5px)}
+html:not([data-theme=dark]) #catalog #filters{background:rgba(255,253,249,.31);-webkit-backdrop-filter:blur(.8px);backdrop-filter:blur(.8px);box-shadow:inset 0 1px #ffffff80}
