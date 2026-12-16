@@ -55,15 +55,16 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 footer{background:linear-gradient(120deg,rgba(27,27,30,.67),rgba(28,28,31,.56))}
 @media(max-width:620px){:root{--frost:blur(.75px) saturate(110%)}header::before{background-size:336px auto}}
 
-#themeSwitch{display:inline-grid;place-items:center;width:34px;height:38px;flex:none;border-radius:50%;color:inherit}
+#themeSwitch{display:inline-grid;place-items:center;position:relative;width:36px;height:36px;min-width:36px;min-height:36px;aspect-ratio:1;flex:none;border-radius:50%;color:inherit}
+@media(pointer:coarse){#themeSwitch::after{content:"";position:absolute;inset:-4px 0}}
 #themeSwitch:hover{color:var(--accent)}
 #themeSwitch:focus-visible{outline:2px solid var(--accent)}
 main>#themeSwitch{float:right}
 #themeSwitch .sun,html[data-theme=dark] #themeSwitch .moon{display:none}
 html[data-theme=dark] #themeSwitch .sun{display:block}
 @media(max-width:1180px){header #desktopOrders span{display:none}header .actions{gap:7px}}
-@media(max-width:620px){header .actions{gap:1px}header .wrap{width:96%}header .logo{font-size:clamp(13px,3.8vw,17px)}header .actions #themeSwitch{width:32px}header .actions svg{width:20px}header .wrap:has(>#themeSwitch){gap:4px;font-size:13px}}
-@media(max-width:370px){header .logo img{width:30px;height:30px}header .actions button{min-width:29px}header .actions #themeSwitch{width:29px}}
+@media(max-width:620px){header .actions{gap:1px}header .wrap{width:96%}header .logo{font-size:clamp(13px,3.8vw,17px)}header .actions svg{width:20px}header .wrap:has(>#themeSwitch){gap:4px;font-size:13px}}
+@media(max-width:370px){header .logo img{width:30px;height:30px}header .actions button{min-width:29px}}
 :root:not([data-theme=dark]){
  color-scheme:light;--ink:#251f1c;--accent:#ac3025;--line:#48261926;
  --veil:rgba(255,255,255,.64);--mist:rgba(255,255,255,.83);
