@@ -172,7 +172,7 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 #drawer .primary{padding:15px}
 #continueCart{display:block;margin:16px auto 0;min-height:44px;font-weight:600}
 @media(max-width:380px){#drawer .item{grid-template-columns:48px 1fr auto;font-size:14px;gap:8px;padding:10px}}
-</style><link rel="stylesheet" href="./glass.css?v=7"></head>
+</style><link rel="stylesheet" href="./glass.css?v=9"><script src="./theme.js?v=1"></script></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 6.7 6.4-.4 12 6.1 17.6-.4 26 6.7 20.2 13Z"/></symbol>
@@ -183,7 +183,7 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 <header><div class="wrap row">
 <a href="./#home" class="logo" aria-label="Раки та Риба, головна"><img src="./brand.svg" width="54" height="54" alt="">РАКИ ТА РИБА</a>
 <nav><a href="./#catalog">Меню</a><a href="./#delivery">Доставка й оплата</a><a href="./#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="./contacts.html">Контакти</a></nav>
-<div class="row actions">
+<div class="row actions"><button type="button" id="themeSwitch" aria-label="Увімкнути темну тему"><svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 0 1 11 3a8 8 0 1 0 10 10Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <button hidden id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
 <button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
 <button data-view="news" aria-label="Новини та сповіщення"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0M12 2v1"/></svg></button>
