@@ -12,10 +12,14 @@
 <style>
 #dock{display:none}
 @media(max-width:980px){
-body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-html{scroll-padding-bottom:86px}
+html,body{overflow:hidden}
+body{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+#pageScroll{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;padding-bottom:24px}
+body:has(dialog[open]) #pageScroll{overflow:hidden}
+footer .row{flex-wrap:wrap}
+footer a{overflow-wrap:anywhere}
 header #bag{display:none}
-#dock{position:fixed;inset:auto 0 0;z-index:6;background:white;box-shadow:0 -3px 20px #221b1512;border-top:1px solid var(--line);display:grid;grid-template-columns:1.42fr 1fr 1fr 1fr 1.42fr;gap:0;padding:0 2px env(safe-area-inset-bottom);font:600 clamp(9px,2.65vw,12px)/1.2 system-ui}
+#dock{position:relative;grid-row:2;z-index:6;background:white;box-shadow:0 -3px 20px #221b1512;border-top:1px solid var(--line);display:grid;grid-template-columns:1.42fr 1fr 1fr 1fr 1.42fr;gap:0;padding:0 2px env(safe-area-inset-bottom);font:600 clamp(9px,2.65vw,12px)/1.2 system-ui}
 #dock>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:66px}
 #dock :is(a[aria-current],a:active,button:active){color:var(--red)}
 #dock .cart{position:relative;color:var(--red)}
@@ -29,6 +33,7 @@ header #bag{display:none}
 <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="basket" viewBox="0 0 24 24"><path d="M4 8H20L21 21H3Z M8 10V6a4 4 0 018 0V10"/></symbol>
 </defs></svg>
+<div id="pageScroll">
 <header><div class="wrap row">
 <a href="#home" class="logo" aria-label="Раки та Риба, головна"><img src="./brand.svg" width="54" height="54" alt="">РАКИ ТА РИБА</a>
 <nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
@@ -56,7 +61,7 @@ header #bag{display:none}
 </div></section>
 <section id="about"><h2>Раки та Риба</h2><p>Ми в Одесі. Уже п’ять років варимо раків під замовлення. Обирайте розмір за кількістю штук у кілограмі. Якщо хочете приготувати їх самі, у меню є й живі раки.</p><a href="#live">Переглянути живих раків →</a></section>
 </main>
-<footer id="contacts"><div class="wrap"><div class="row"><h2>Контакти</h2><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a></div><p>Одеса, Україна</p><button id="last" hidden>Моє замовлення</button><hr>Демоверсія · Ціни та наявність тестові. Кошик і замовлення залишаються у браузері. Оплата вимкнена.</div></footer>
+<footer id="contacts"><div class="wrap"><div class="row"><h2>Контакти</h2><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a></div><p>Одеса, Україна</p><button id="last" hidden>Моє замовлення</button><hr>Демоверсія · Ціни та наявність тестові. Кошик і замовлення залишаються у браузері. Оплата вимкнена.</div></footer></div>
 <dialog id="product" aria-labelledby="productName">
 <button id="exit" aria-label="Закрити">×</button><img id="detail" alt="">
 <div class="inside"><h2 id="productName"></h2><p id="info"></p>
@@ -85,6 +90,13 @@ header #bag{display:none}
  const hash=['#contacts','#about'].includes(location.hash)?location.hash:'#home'
  dock.querySelectorAll('a').forEach(a=>a.hash===hash?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
  }
+ function resetHome(){
+   if(!location.hash||location.hash==='#home')document.getElementById('pageScroll').scrollTop=0
+ }
+ window.addEventListener('hashchange',resetHome)
+ document.addEventListener('click',event=>{
+   if(event.target.closest('a[href="#home"]'))resetHome()
+ })
  window.addEventListener('hashchange',highlight)
  document.addEventListener('click',()=>queueMicrotask(highlight))
  highlight()
