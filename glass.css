@@ -17,7 +17,11 @@ footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85
 #promotions li:target{border-color:var(--accent)}
 #grid .copy p,#grid .copy small,#info,.story p,#product small,#content>p,#promotions>p,.services article,.foot a,.foot p,.footnote{color:#cecac7}
 .services h3,.foot .logo,.foot .call,#productName,.foot h3{color:var(--ink)}
-#grid .copy span{color:var(--accent)}
+#grid .copy{container-type:inline-size}
+#grid .copy span{display:block;flex:none;padding:7px 12px;border:1px solid #c96e58;border-radius:25px;color:#ffa08a;background:#ee694c1c;text-align:center;transition:background-color .2s,border-color .2s}
+#grid .copy .row{flex-wrap:wrap;row-gap:10px}
+@container (max-width:250px){#grid .copy .row{display:block}#grid .copy span{margin-top:12px}}
+#grid .choose:is(:hover,:focus-visible) .copy span{background:#402421;border-color:#ef927b;text-decoration:none}
 .heart{background:#131315a8;color:white;box-shadow:inset 0 0 0 1px #ffffff40;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 [aria-pressed=true] svg{color:#ff7057}
 #catalog label,#filters button,#sizes button,#recipes a,#drawer .item button:not(:last-child),.profileContacts .socials a{background:#ffffff12;border-color:var(--line);color:var(--ink)}
@@ -37,7 +41,7 @@ footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85
  #grid .choose:hover .copy span{color:#ffab93;text-decoration:none}
  #filters button:not([aria-pressed=true]):hover,#sizes button:not([aria-pressed=true]):hover,#recipes a:not([aria-current]):hover{border-color:#d47862;color:#ffa08a}
 }
-@media(max-width:620px){body,#pageScroll{background-size:336px auto}#product .inside{padding:16px 12px}#grid .copy span{background:#ee694c1c;box-shadow:inset 0 0 0 1px #ef805c30}}
+@media(max-width:620px){body,#pageScroll{background-size:336px auto}#product .inside{padding:16px 12px}}
 @media(prefers-reduced-motion:reduce){#grid article,#grid .copy span{transition:none}}
 
 /* Keep the fine linework visible through the glass. */
