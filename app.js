@@ -110,7 +110,7 @@ async function submit(b){
   content.textContent='Перевіряємо замовлення…'
   try{
     const result=await api('orders',{quoteId,contact:{name:'Тест',phone:'+380000000000'},delivery:{type:'pickup'}},key)
-    store.lastOrder=result.orderId
+    if(sessionStorage.demoMember==='yes')store.demoLastMemberOrder=result.orderId
     delete store.pending
     save([])
     showOrder(result)
@@ -127,15 +127,15 @@ function showOrder(order){
   content.append('№ '+order.orderId.slice(0,8)+' · '+money(order.totalKop))
   const p=document.createElement('p')
   p.textContent=statuses[order.status]+'. Замовлення створене лише у браузері. Менеджеру нічого не надіслано.'
-  content.append(p,button('Оновити статус',lastOrder))
-  el('last').hidden=false
+  content.append(p,button('Оновити статус',()=>lastOrder(order.orderId)))
+  el('last').hidden=!store.demoLastMemberOrder
 }
-async function lastOrder(){
-  try{showOrder(await api('orders/'+store.lastOrder))}
+async function lastOrder(id){
+  try{showOrder(await api('orders/'+id))}
   catch(e){open('Замовлення');el('error').textContent=e.message}
 }
 el('close').onclick=()=>drawer.close()
-el('last').onclick=lastOrder
+el('last').onclick=()=>{if(sessionStorage.demoMember==='yes')lastOrder(store.demoLastMemberOrder)}
 el('bag').onclick=cart
 el('less').onclick=()=>{grams-=selected.stepG;display()}
 el('more').onclick=()=>{grams+=selected.stepG;display()}
@@ -228,7 +228,7 @@ window.addEventListener('hashchange',navigate)
 async function init(){
   variants=(await api('products/crayfish')).variants
   save(lines.filter(x=>variant(x.variantId)))
-  el('last').hidden=!store.lastOrder
+  el('last').hidden=!store.demoLastMemberOrder
   render()
 }
 init().then(()=>{if(location.hash)navigate()})
