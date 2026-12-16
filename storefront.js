@@ -229,15 +229,17 @@ function render(){
     return
   }
   const hash=location.hash.slice(1)
-  const filter=Object.hasOwn(groups,hash)||hash==='favorites'?hash:'catalog'
+  const filter=hash==='favorites'?hash:'catalog'
   el('heading').textContent=filter==='favorites'?'Обране':'Наше меню'
   el('liked').setAttribute('aria-pressed',filter==='favorites')
   const tabs=Object.entries(groups).map(([id,text])=>{
     const b=button(text,()=>{
       el('query').value=''
       history.replaceState(null,'','#'+id)
-      render()
+      if(filter==='favorites'||query)render()
+      jumpCategory(id,true)
     })
+    b.dataset.category=id
     b.setAttribute('aria-pressed',filter===id)
     return b
   })
@@ -255,11 +257,13 @@ function render(){
       if(!matching.length)continue
       const heading=document.createElement('h3')
       heading.className='categoryTitle'
+      heading.dataset.section=category
       heading.textContent=label
       blocks.push(heading,...matching.map(card))
     }
     grid.replaceChildren(...blocks)
   }else grid.replaceChildren(...items.map(card))
+  requestAnimationFrame(syncCategory)
   if(!items.length)el('grid').textContent=filter==='favorites'?'Натисніть сердечко на фото, щоб зберегти товар.':'Нічого не знайдено. Спробуйте іншу назву.'
 }
 function navigate(){
@@ -269,9 +273,48 @@ function navigate(){
   el('toggle').setAttribute('aria-expanded',false)
   const target=location.hash.slice(1)
   if(target==='home'||!target)window.scrollTo(0,0)
+  else if(Object.hasOwn(groups,target))jumpCategory(target,false)
   else (el(target)||el('catalog')).scrollIntoView()
 }
+function jumpCategory(id,animate){
+  const target=document.querySelector('[data-section="'+id+'"]')||el('catalog')
+  target.scrollIntoView({block:'start',behavior:animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})
+  requestAnimationFrame(syncCategory)
+}
+function syncCategory(){
+  const bar=el('filters')
+  if(!bar||location.hash==='#favorites')return
+  const edge=document.querySelector('header').getBoundingClientRect().bottom+bar.offsetHeight+18
+  let active='catalog'
+  for(const title of el('grid').querySelectorAll('.categoryTitle')){
+    if(title.getBoundingClientRect().top>edge)break
+    active=title.dataset.section
+  }
+  for(const tab of bar.children){
+    const on=tab.dataset.category===active
+    if(tab.getAttribute('aria-pressed')===String(on))continue
+    tab.setAttribute('aria-pressed',on)
+    if(on){
+      const box=tab.getBoundingClientRect(),bounds=bar.getBoundingClientRect()
+      if(box.left<bounds.left+3||box.right>bounds.right-3||active==='catalog')
+        bar.scrollTo({left:active==='catalog'?0:bar.scrollLeft+box.left-bounds.left-(bounds.width-box.width)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    }
+  }
+}
 if(!productPage){
+let queued=false
+function queueSync(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;syncCategory()})}}
+window.addEventListener('scroll',queueSync,{passive:true})
+el('pageScroll').addEventListener('scroll',queueSync,{passive:true})
+const measure=()=>{
+  el('catalog').style.setProperty('--head',document.querySelector('header').offsetHeight+'px')
+  el('catalog').style.setProperty('--tabs',el('filters').offsetHeight+'px')
+  queueSync()
+}
+const observer=new ResizeObserver(measure)
+observer.observe(document.querySelector('header'))
+observer.observe(el('filters'))
+measure()
 el('liked').onclick=()=>{location.hash='favorites';navigate()}
 el('query').oninput=render
 }else el('liked').onclick=()=>location.assign('./#favorites')
