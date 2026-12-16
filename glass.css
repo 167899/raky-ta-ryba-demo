@@ -31,17 +31,14 @@ footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85
 #memberPanel::backdrop{background:#0007}
 #grid article{transition:border-color .24s,box-shadow .24s}
 #grid .copy{position:relative;isolation:isolate}
-#grid .copy:before{content:"";position:absolute;inset:-20% 0 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#ed471552,transparent 69%);opacity:0;transition:opacity .24s}
 #grid article:is(:has(:focus-visible),:active){border-color:#d34b3085;box-shadow:var(--halo)}
-#grid article:is(:has(:focus-visible),:active) .copy:before{opacity:1}
 @media(hover:hover){
  #grid article:hover{border-color:#d34b3085;box-shadow:var(--halo)}
- #grid article:hover .copy:before{opacity:1}
  #grid .choose:hover .copy span{color:#ffab93;text-decoration:none}
  #filters button:not([aria-pressed=true]):hover,#sizes button:not([aria-pressed=true]):hover,#recipes a:not([aria-current]):hover{border-color:#d47862;color:#ffa08a}
 }
 @media(max-width:620px){body,#pageScroll{background-size:336px auto}#product .inside{padding:16px 12px}#grid .copy span{background:#ee694c1c;box-shadow:inset 0 0 0 1px #ef805c30}}
-@media(prefers-reduced-motion:reduce){#grid article,#grid .copy:before,#grid .copy span{transition:none}}
+@media(prefers-reduced-motion:reduce){#grid article,#grid .copy span{transition:none}}
 
 /* Keep the fine linework visible through the glass. */
 :root{--frost:blur(1.15px) saturate(110%);--veil:linear-gradient(135deg,#ffffff0b,transparent 52%),linear-gradient(175deg,rgba(42,42,45,.47),rgba(34,34,37,.60))}
