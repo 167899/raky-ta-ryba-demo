@@ -388,7 +388,7 @@ window.preview=async function(path,data,key){
     if(saved)return JSON.parse(saved)
     const q=JSON.parse(sessionStorage.getItem('quote:'+orderId))
     if(!q)fail('REQUOTE_REQUIRED','Повторіть розрахунок.')
-    const order={orderId,status:'pending_manager',totalKop:q.totalKop}
+    const order={orderId,status:'pending_manager',totalKop:q.totalKop,createdAt:Date.now(),lines:q.lines.map(line=>{const v=menu.find(item=>item.id===line.variantId);return {...line,label:[v.title,v.size].filter(Boolean).join(' · ')}})}
     localStorage['demo:'+orderId]=JSON.stringify(order)
     return order
   }
