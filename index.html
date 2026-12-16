@@ -74,6 +74,29 @@ header #bag{display:none}
 
 }
 @media(prefers-reduced-motion:reduce){.slides{transition:none}}
+#desktopDeals,#desktopOrders{display:none}
+@media(min-width:981px){
+header .wrap{white-space:nowrap}
+#desktopDeals{display:block;color:var(--red);font-weight:750;padding:10px 0}
+#desktopDeals:hover{text-decoration:underline;text-underline-offset:4px}
+#desktopOrders{display:flex;align-items:center;gap:6px;min-height:42px;font-size:14px;font-weight:600}
+header nav{gap:clamp(12px,1.45vw,24px)}
+header .actions{gap:clamp(10px,1.1vw,18px)}
+}
+@media(min-width:981px) and (max-width:1379px){
+#desktopOrders span{display:none}
+header .wrap{gap:8px}
+header nav{font-size:14px;gap:14px}
+header .logo{font-size:20px}
+}
+@media(min-width:981px) and (max-width:1120px){
+header .wrap{width:96%}
+header .logo{font-size:17px}
+header .logo img{width:42px;height:42px}
+header nav{font-size:13px;gap:10px}
+header .actions{gap:9px}
+header #bag{padding:10px 12px;gap:6px}
+}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -84,12 +107,13 @@ header #bag{display:none}
 <div id="pageScroll">
 <header><div class="wrap row">
 <a href="#home" class="logo" aria-label="Раки та Риба, головна"><img src="./brand.svg" width="54" height="54" alt="">РАКИ ТА РИБА</a>
-<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="#contacts">Контакти</a></nav>
+<nav><a href="#catalog">Меню</a><button id="desktopDeals" aria-haspopup="dialog">Акції</button><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="#contacts">Контакти</a></nav>
 <div class="row actions">
 <button id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
 <button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
 <button data-view="news" aria-label="Новини та сповіщення"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0M12 2v1"/></svg></button>
 <button data-view="profile" aria-label="Особистий кабінет"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c0-9 18-9 18 0"/></svg></button>
+<button id="desktopOrders" data-view="orders" title="Мої замовлення" aria-label="Мої замовлення" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6"/></svg><span>Мої замовлення</span></button>
 <button id="bag"><svg><use href="#basket"/></svg> <span>Кошик</span> <b id="badge">0</b></button>
 <button id="toggle" aria-label="Навігація" aria-expanded="false">☰</button></div>
 </div></header>
@@ -150,6 +174,7 @@ header #bag{display:none}
    for(const item of document.querySelectorAll('#offers>div'))item.hidden=!!id&&item.id!==id
    document.getElementById('offers').showModal()
  }
+ document.getElementById('desktopDeals').onclick=()=>offers()
  document.getElementById('offersBtn').onclick=()=>offers()
  document.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>offers(b.dataset.deal))
  const rail=document.querySelector('.slides'), controls=document.querySelector('.controls')
