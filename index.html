@@ -103,6 +103,17 @@ header #bag{padding:10px 12px;gap:6px}
 body:not(.demoMember) [data-view="orders"],body:not(.demoMember) #last,body:not(.demoMember) #orderNews,body.demoMember #guestFav{display:none!important}
 @media(max-width:980px){body:not(.demoMember) #liked{display:none}}
 #profile #demoLogin{color:var(--red);font-weight:700}
+footer{padding:44px 0 24px;background:#191b19;color:#fff}
+.foot{display:grid;grid-template-columns:1.35fr .85fr 1.1fr 1.15fr;gap:28px}
+.foot>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.foot h3{font-size:17px;margin:6px 0 9px}
+.foot a,.foot p{font-size:15px;color:#dadbd5;overflow-wrap:anywhere}
+.foot .logo,.foot .call{font-size:19px;color:white;font-weight:750}
+.foot .logo img{background:white;border-radius:50%;padding:3px}
+.foot a:hover{color:#ff927b}
+.footnote{border-top:1px solid #ffffff30;margin-top:32px;padding-top:20px;color:#babcb6;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:980px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.foot{gap:24px 12px;grid-template-columns:.85fr 1.15fr}.foot>div:first-child,.foot>div:last-child{grid-column:1/-1}.foot a,.foot p{font-size:14px}.foot .logo,.foot .call{font-size:18px}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -113,7 +124,7 @@ body:not(.demoMember) [data-view="orders"],body:not(.demoMember) #last,body:not(
 <div id="pageScroll">
 <header><div class="wrap row">
 <a href="#home" class="logo" aria-label="Раки та Риба, головна"><img src="./brand.svg" width="54" height="54" alt="">РАКИ ТА РИБА</a>
-<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="#contacts">Контакти</a></nav>
+<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="./contacts.html">Контакти</a></nav>
 <div class="row actions">
 <button id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
 <button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
@@ -154,7 +165,12 @@ body:not(.demoMember) [data-view="orders"],body:not(.demoMember) #last,body:not(
 </div></section>
 <section id="about"><h2>Раки та Риба</h2><p>Ми в Одесі. Уже п’ять років варимо раків під замовлення. Обирайте розмір за кількістю штук у кілограмі. Якщо хочете приготувати їх самі, у меню є й живі раки.</p><a href="#live">Переглянути живих раків →</a></section>
 </main>
-<footer id="contacts"><div class="wrap"><div class="row"><h2>Контакти</h2><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a></div><p>Одеса, Україна</p><button id="last" hidden>Моє замовлення</button><div class="legalLinks"><a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a></div><hr>Демоверсія · Ціни та наявність тестові. Кошик і замовлення залишаються у браузері. Оплата вимкнена.</div></footer></div>
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="./"><img src="./brand.svg" width="46" height="46" alt="">РАКИ ТА РИБА</a><p>Раки, риба й морепродукти в Одесі.<br>Готуємо під ваше замовлення.</p><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">@crawfish_fish.odessa ↗</a></div>
+<div><h3>Меню</h3><a href="#boiled">Варені раки</a><a href="#live">Живі раки</a><a href="#fish">Риба</a><a href="#sea">Креветки</a></div>
+<div><h3>Покупцям</h3><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a><button id="last" hidden>Моє замовлення</button></div>
+<div><h3>Контакти</h3><a class="call" href="tel:+380660245006">+38 (066) 024-50-06</a><p>Одеса, вул. Мала Арнаутська, 55</p><a href="./contacts.html">Контакти й маршрут →</a></div></div>
+<div class="footnote"><span>© 2026 Раки та Риба</span><span>Демоверсія · Ціни й наявність тестові. Замовлення зберігаються у браузері. Оплата вимкнена.</span></div></div></footer></div>
 <dialog id="product" aria-labelledby="productName">
 <button id="exit" aria-label="Закрити">×</button><img id="detail" alt="">
 <div class="inside"><h2 id="productName"></h2><p id="info"></p>
@@ -176,6 +192,7 @@ body:not(.demoMember) [data-view="orders"],body:not(.demoMember) #last,body:not(
 <small>Це демонстраційні пропозиції. У кошику вони не застосовуються.</small></dialog>
 <script>
 (()=>{
+ if(location.hash==='#contacts')location.replace('./contacts.html')
  const dock=document.getElementById('dock'), count=dock.querySelector('b'), badge=document.getElementById('badge')
  dock.querySelector('.cart').onclick=()=>document.getElementById('bag').click()
  function offers(id){
@@ -242,7 +259,7 @@ body:not(.demoMember) [data-view="orders"],body:not(.demoMember) #last,body:not(
 <a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a></section>
 <section id="connect" hidden><h3>Оберіть спосіб зв’язку</h3>
 <a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a>
-<button disabled>Зателефонувати · номер ще не додано</button>
+<a class="call" href="tel:+380660245006">+38 (066) 024-50-06</a><a href="./contacts.html">Контакти й маршрут →</a>
 <button disabled>Telegram · незабаром</button>
 <button disabled>Viber · незабаром</button></section>
 <section id="orders" hidden><small>Тестові замовлення на цьому пристрої</small><div id="historyList"></div></section>
