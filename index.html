@@ -79,6 +79,7 @@ header #bag{display:none}
 header .wrap{white-space:nowrap}
 #desktopDeals{display:flex;width:fit-content;align-items:center;gap:4px;margin:5px 0 5px auto;padding:0 3px 0 8px;height:34px;border-radius:9px;color:var(--red);font-size:16px;line-height:1.2;font-weight:600}
 #desktopDeals svg{width:15px;height:15px;stroke-width:2}
+#desktopDeals svg.percent{width:17px;height:17px;margin-right:2px;stroke-width:1.8}
 #desktopDeals+#catalog{margin-top:0}
 #desktopDeals:hover{background:#cc15170c}
 #desktopOrders{display:flex;align-items:center;gap:6px;min-height:42px;font-size:14px;font-weight:600}
@@ -138,7 +139,7 @@ header #bag{padding:10px 12px;gap:6px}
 <button class="primary" data-deal="discount">Читати умови акції <span>→</span></button></section>
 </div>
 <div class="controls"><div class="marks"><button aria-label="Банер 1" aria-current="true"></button><button aria-label="Банер 2"></button><button aria-label="Банер 3"></button></div></div></div>
-<button id="desktopDeals" aria-haspopup="dialog">Акції<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
+<button id="desktopDeals" aria-haspopup="dialog"><svg class="percent" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
 <section id="catalog">
 <div class="row"><h2 id="heading">Наше меню</h2><label><svg><use href="#lens"/></svg><input id="query" type="search" placeholder="Пошук у меню" aria-label="Знайти товар"></label></div>
 <div id="filters"></div><div id="grid"></div>
