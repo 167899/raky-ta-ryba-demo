@@ -50,6 +50,30 @@ header #bag{display:none}
 }
 .inviteLink{display:none}
 @media(max-width:980px){header.expanded .inviteLink{display:block;text-align:left;color:var(--red);font-weight:700}}
+
+.carousel{overflow:hidden;border-radius:26px;position:relative;color:white;isolation:isolate}
+.slides{display:grid;grid-template-columns:repeat(3,100%);transition:transform .5s ease;touch-action:pan-y pinch-zoom}
+.slides .hero{border-radius:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding-bottom:64px}
+.hero.gift,.hero.thursday{background:linear-gradient(90deg,#170904fa 0%,#2a0c04c9 38%,transparent 95%),var(--photo) center 50%/cover}
+.gift{--photo:url(crayfish.jpg)}.thursday{--photo:url(cream.jpg)}
+.slides h2{font-size:clamp(46px,5vw,78px);line-height:.98;margin:18px 0;letter-spacing:-.055em}
+.slides .hero p{max-width:min(410px,55%);margin-top:0}
+.controls,.marks{display:flex;align-items:center}
+.controls{position:absolute;right:4%;bottom:13px;background:#140e0ac9;border-radius:30px;padding:0 4px;backdrop-filter:blur(8px)}
+.controls button{display:grid;place-items:center;width:38px;height:38px;font:24px/1 system-ui}
+.controls .pause{font-size:14px}
+.marks button{width:22px}
+.marks button:after{content:"";border-radius:8px;background:#ffffff80;width:6px;height:6px}
+.marks [aria-current]:after{width:18px;background:#fff}
+#offers>div{margin:18px 0}#offers h3{color:var(--red);margin-bottom:6px}
+@media(max-width:620px){
+.carousel{border-radius:18px}
+.slides h2{font-size:clamp(33px,9.5vw,52px);margin:15px 0}
+.slides .hero p{max-width:240px}
+.hero.gift,.hero.thursday{background:linear-gradient(90deg,#140703f2,#16090575),var(--photo) center/cover}
+.controls{bottom:10px;right:50%;transform:translateX(50%)}
+}
+@media(prefers-reduced-motion:reduce){.slides{transition:none}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -70,12 +94,24 @@ header #bag{display:none}
 <button id="toggle" aria-label="Навігація" aria-expanded="false">☰</button></div>
 </div></header>
 <main class="wrap" id="home">
-<section class="hero">
+<div class="carousel" role="region" aria-label="Пропозиції магазину"><div class="slides"><section class="hero">
 <div class="eyebrow">ОДЕСА &nbsp; / &nbsp; РАКИ ТА МОРЕПРОДУКТИ</div>
 <h1>Гарячі раки<br><em>до вашого столу</em></h1>
 <p>Класичні з кропом, ніжні вершкові чи гострі том ям.<br>Готуємо під ваше замовлення.</p>
 <a class="primary" href="#boiled">Вибрати раків <span>→</span></a>
 </section>
+<section class="hero gift" inert>
+<div class="eyebrow">ДЕМОАКЦІЯ &nbsp; / &nbsp; ДЛЯ КОМПАНІЇ</div>
+<h2>Берете 2 кг?<br><em>Даруємо 500 г</em></h2>
+<p>Замовляйте 2 кг середніх раків і отримуйте ще пів кіло в подарунок.</p>
+<button class="primary" data-deal="bonus">Читати умови акції <span>→</span></button></section>
+<section class="hero thursday" inert>
+<div class="eyebrow">ДЕМОАКЦІЯ &nbsp; / &nbsp; ЩОЧЕТВЕРГА</div>
+<h2>У четвер<br><em>раки зі знижкою</em></h2>
+<p>Обирайте улюблений рецепт і заощаджуйте 20% на варених раках.</p>
+<button class="primary" data-deal="discount">Читати умови акції <span>→</span></button></section>
+</div>
+<div class="controls"><button aria-label="Попередній банер">‹</button><div class="marks"><button aria-label="Банер 1" aria-current="true"></button><button aria-label="Банер 2"></button><button aria-label="Банер 3"></button></div><button aria-label="Наступний банер">›</button><button aria-label="Пауза" class="pause">Ⅱ</button></div></div>
 <section id="catalog">
 <div class="row"><h2 id="heading">Наше меню</h2><label><svg><use href="#lens"/></svg><input id="query" type="search" placeholder="Пошук у меню" aria-label="Знайти товар"></label></div>
 <div id="filters"></div><div id="grid"></div>
@@ -103,12 +139,56 @@ header #bag{display:none}
 <button data-view="orders" aria-label="Мої замовлення"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6"/></svg><span class="long">Мої замовлення</span><span class="short">Замовлення</span></button>
 <button data-view="connect"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-4 1C10 20 4 14 3 7Q2 3 4 3Z"/></svg><span>Зв’язатися</span></button>
 </nav>
-<dialog id="offers" aria-labelledby="offersTitle"><form method="dialog" class="row"><h2 id="offersTitle">Акції</h2><button aria-label="Закрити">✕</button></form><p>Зараз активних акцій немає.</p></dialog>
+<dialog id="offers" aria-labelledby="offersTitle"><form method="dialog" class="row"><h2 id="offersTitle">Акції</h2><button aria-label="Закрити">✕</button></form><div id="bonus"><h3>500 г у подарунок</h3><p>Замовте 2 кг середніх раків одного рецепта. Отримаєте 2,5 кг за ціною 2 кг.</p></div>
+<div id="discount"><h3>Щочетверга −20%</h3><p>Оформіть замовлення у четвер і отримайте знижку 20% на варених раків. Знижка не поширюється на доставку.</p></div>
+<small>Це демонстраційні пропозиції. У кошику вони не застосовуються.</small></dialog>
 <script>
 (()=>{
  const dock=document.getElementById('dock'), count=dock.querySelector('b'), badge=document.getElementById('badge')
  dock.querySelector('.cart').onclick=()=>document.getElementById('bag').click()
- document.getElementById('offersBtn').onclick=()=>document.getElementById('offers').showModal()
+ function offers(id){
+   for(const item of document.querySelectorAll('#offers>div'))item.hidden=!!id&&item.id!==id
+   document.getElementById('offers').showModal()
+ }
+ document.getElementById('offersBtn').onclick=()=>offers()
+ document.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>offers(b.dataset.deal))
+ const rail=document.querySelector('.slides'), controls=document.querySelector('.controls')
+ const dots=[...controls.querySelectorAll('.marks button')],pause=controls.lastElementChild
+ let pos=0,timer,start,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+ function schedule(){
+   clearInterval(timer)
+   if(!paused)timer=setInterval(()=>{
+     if(!document.hidden&&!document.querySelector('dialog[open]')&&!rail.contains(document.activeElement)&&!start)go(pos+1)
+   },3000)
+ }
+ function go(i){
+   pos=(i+3)%3
+   rail.style.transform='translateX('+(-100*pos)+'%)'
+   dots.forEach((dot,n)=>{
+     rail.children[n].inert=n!==pos
+     if(n===pos)dot.setAttribute('aria-current','true')
+     else dot.removeAttribute('aria-current')
+   })
+   schedule()
+ }
+ dots.forEach((dot,i)=>dot.onclick=()=>go(i))
+ controls.firstElementChild.onclick=()=>go(pos-1)
+ pause.previousElementSibling.onclick=()=>go(pos+1)
+ function playback(){
+   pause.textContent=paused?'▶':'Ⅱ'
+   pause.setAttribute('aria-label',paused?'Продовжити показ':'Пауза')
+   schedule()
+ }
+ pause.onclick=()=>{paused=!paused;playback()}
+ rail.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+ rail.addEventListener('touchcancel',()=>start=null)
+ rail.addEventListener('touchend',e=>{
+   if(!start)return
+   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+   start=null
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(pos+(dx<0?1:-1))
+ })
+ playback()
  function sync(){count.textContent=badge.textContent;count.hidden=!Number(count.textContent)}
  new MutationObserver(sync).observe(badge,{childList:true,characterData:true,subtree:true})
  sync()
