@@ -101,7 +101,7 @@ header #bag{display:none}
 <button id="offersBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції</button>
 <button class="cart"><svg><use href="#basket"/></svg>Кошик<b hidden></b></button>
 <button data-view="orders" aria-label="Мої замовлення"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6"/></svg><span class="long">Мої замовлення</span><span class="short">Замовлення</span></button>
-<a href="#contacts" aria-label="Зателефонувати"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-4 1C10 20 4 14 3 7Q2 3 4 3Z"/></svg><span class="long">Зателефонувати</span><span class="short">Дзвінок</span></a>
+<button data-view="connect"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-4 1C10 20 4 14 3 7Q2 3 4 3Z"/></svg><span>Зв’язатися</span></button>
 </nav>
 <dialog id="offers" aria-labelledby="offersTitle"><form method="dialog" class="row"><h2 id="offersTitle">Акції</h2><button aria-label="Закрити">✕</button></form><p>Зараз активних акцій немає.</p></dialog>
 <script>
@@ -135,6 +135,11 @@ header #bag{display:none}
 <button data-action="liked">Обране →</button>
 <button data-view="invite">Запросити друга →</button>
 <a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a></section>
+<section id="connect" hidden><h3>Оберіть спосіб зв’язку</h3>
+<a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a>
+<button disabled>Зателефонувати · номер ще не додано</button>
+<button disabled>Telegram · незабаром</button>
+<button disabled>Viber · незабаром</button></section>
 <section id="orders" hidden><small>Тестові замовлення на цьому пристрої</small><div id="historyList"></div></section>
 <section id="news" hidden><h3>Новини магазину</h3><p>Поки що новин немає.</p>
 <h3>Мої замовлення</h3><p id="emptyOrders">На цьому пристрої ще немає замовлень.</p>
@@ -170,7 +175,7 @@ header #bag{display:none}
      list.append(card)
    }
  }
- const titles={orders:'Мої замовлення',profile:'Особистий кабінет',news:'Новини та сповіщення',invite:'Запросити друга'}
+ const titles={connect:'Зв’язатися',orders:'Мої замовлення',profile:'Особистий кабінет',news:'Новини та сповіщення',invite:'Запросити друга'}
  document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
    const view=button.dataset.view
    document.querySelector('header').classList.remove('expanded')
