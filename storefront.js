@@ -22,11 +22,14 @@ function button(label,fn){
   b.onclick=fn
   return b
 }
+function availableWeight(v,w){
+  return w<=v.stockG && v.prices[w] ? w : v.minG
+}
 function sizes(){
   const group=variants.filter(v=>v.product===selected.product)
   el('sizeBlock').hidden=group.length===1
   el('sizes').replaceChildren(...group.map(v=>{
-    const b=button(v.size,()=>{selected=v;grams=v.minG;display()})
+    const b=button(v.size,()=>{grams=availableWeight(v,grams);selected=v;display()})
     b.setAttribute('aria-pressed',v.id===selected.id)
     b.append(Object.assign(document.createElement('small'),{textContent:v.count}))
     return b
@@ -180,7 +183,7 @@ function inspect(v){
   const [id,last]=JSON.parse(store.choice||'[]')
   selected=variant(id)?.product===v.product?variant(id):v
   grams=selected.prices[last]&&id===selected.id?last:selected.minG
-  el('detail').src=v.image
+  if(el('detail').getAttribute('src')!==v.image)el('detail').src=v.image
   el('productName').textContent=v.title
   el('detail').alt=v.title
   document.title=v.title+' — Раки та Риба'
@@ -193,6 +196,24 @@ function inspect(v){
     for(const item of unique().filter(x=>x.category==='live')){
       const a=document.createElement('a')
       a.href=link(item);a.textContent=item.size
+      a.addEventListener('click',event=>{
+        if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+        event.preventDefault()
+        if(selected.id===item.id)return
+        const url=new URL(location.href)
+        url.searchParams.set('item',item.product)
+        history.replaceState(history.state,'',url)
+        el('recipes').querySelector('[aria-current]')?.removeAttribute('aria-current')
+        a.setAttribute('aria-current','page')
+        grams=availableWeight(item,grams)
+        selected=item
+        el('productName').textContent=item.title
+        document.title=item.title+' — Раки та Риба'
+        if(el('detail').getAttribute('src')!==item.image)el('detail').src=item.image
+        el('detail').alt=item.title
+        el('saveProduct').setAttribute('aria-pressed',favorites.has(item.product))
+        display()
+      })
       if(item.product===v.product)a.setAttribute('aria-current','page')
       el('recipes').append(a)
     }
@@ -206,7 +227,7 @@ function inspect(v){
       el('recipes').append(a)
     }
   }
-  el('saveProduct').onclick=()=>toggleFav(v)
+  el('saveProduct').onclick=()=>toggleFav(selected)
   render()
   display()
 }
