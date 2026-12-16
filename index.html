@@ -48,6 +48,8 @@ header #bag{display:none}
  #dock .short{display:block}
  #dock{font-size:clamp(8px,2.6vw,12px)}
 }
+.inviteLink{display:none}
+@media(max-width:980px){header.expanded .inviteLink{display:block;text-align:left;color:var(--red);font-weight:700}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -58,7 +60,7 @@ header #bag{display:none}
 <div id="pageScroll">
 <header><div class="wrap row">
 <a href="#home" class="logo" aria-label="Раки та Риба, головна"><img src="./brand.svg" width="54" height="54" alt="">РАКИ ТА РИБА</a>
-<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><a href="#contacts">Контакти</a></nav>
+<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="#contacts">Контакти</a></nav>
 <div class="row actions">
 <button id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
 <button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
@@ -171,6 +173,8 @@ header #bag{display:none}
  const titles={orders:'Мої замовлення',profile:'Особистий кабінет',news:'Новини та сповіщення',invite:'Запросити друга'}
  document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
    const view=button.dataset.view
+   document.querySelector('header').classList.remove('expanded')
+   document.getElementById('toggle').setAttribute('aria-expanded','false')
    if(view==='orders')renderHistory()
    panel.querySelectorAll('section').forEach(section=>section.hidden=section.id!==view)
    document.getElementById('memberTitle').textContent=titles[view]
