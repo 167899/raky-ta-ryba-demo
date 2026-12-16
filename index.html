@@ -8,7 +8,7 @@
 <title>Раки та Риба — раки, риба й морепродукти в Одесі</title>
 <link rel="stylesheet" href="./style.css?v=3">
 <script defer src="./preview.js?v=12"></script>
-<script defer src="./storefront.js?v=12"></script>
+<script defer src="./storefront.js?v=13"></script>
 <style>
 #dock{display:none}
 @media(max-width:980px){
@@ -66,7 +66,6 @@ header #bag{display:none}
 .marks button{width:22px}
 .marks button:after{content:"";border-radius:8px;background:#ffffff99;box-shadow:0 1px 4px #0009;width:6px;height:6px}
 .marks [aria-current]:after{width:18px;background:#fff}
-#offers>div{margin:18px 0}#offers h3{color:var(--red);margin-bottom:6px}
 @media(max-width:620px){
 .carousel{border-radius:18px}
 .slides h2{font-size:clamp(33px,9.5vw,52px);margin:15px 0}
@@ -162,15 +161,15 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 <div class="eyebrow">ДЕМОАКЦІЯ &nbsp; / &nbsp; ДЛЯ КОМПАНІЇ</div>
 <h2>Берете 2 кг?<br><em>Даруємо 500 г</em></h2>
 <p>Замовляйте 2 кг середніх раків і отримуйте ще пів кіло в подарунок.</p>
-<button class="primary" data-deal="bonus">Читати умови акції <span>→</span></button></section>
+<a class="primary" href="./promotions.html#bonus">Читати умови акції <span>→</span></a></section>
 <section class="hero thursday" inert>
 <div class="eyebrow">ДЕМОАКЦІЯ &nbsp; / &nbsp; ЩОЧЕТВЕРГА</div>
 <h2>У четвер<br><em>раки зі знижкою</em></h2>
 <p>Обирайте улюблений рецепт і заощаджуйте 20% на варених раках.</p>
-<button class="primary" data-deal="discount">Читати умови акції <span>→</span></button></section>
+<a class="primary" href="./promotions.html#discount">Читати умови акції <span>→</span></a></section>
 </div>
 <div class="controls"><div class="marks"><button aria-label="Банер 1" aria-current="true"></button><button aria-label="Банер 2"></button><button aria-label="Банер 3"></button></div></div></div>
-<button id="desktopDeals" aria-haspopup="dialog"><svg class="percent" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
+<a id="desktopDeals" href="./promotions.html"><svg class="percent" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></a>
 <section id="catalog">
 <div class="row"><h2 id="heading">Наше меню</h2><label><svg><use href="#lens"/></svg><input id="query" type="search" placeholder="Пошук у меню" aria-label="Знайти товар"></label></div>
 <div id="filters"></div><div id="grid"></div>
@@ -185,34 +184,25 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 <footer><div class="wrap"><div class="foot">
 <div><a class="logo" href="./"><img src="./brand.svg" width="46" height="46" alt="">РАКИ ТА РИБА</a><p>Раки, риба й морепродукти в Одесі.<br>Готуємо під ваше замовлення.</p><div class="socials"><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a role="link" aria-disabled="true" title="TikTok · незабаром" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2h3.5a5.8 5.8 0 0 0 5.4 5.3v3.6a9 9 0 0 1-5.4-1.8v6.4a6.6 6.6 0 1 1-7.6-6.6v3.7a3 3 0 1 0 4.1 2.9Z"/></svg></a><a role="link" aria-disabled="true" title="Viber · незабаром" aria-label="Viber"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18Q2 17 2 10Q2 2 12 2T22 10Q22 19 12 19H10L6 22Z"/><path stroke-width="1.3" d="M13 5q5 0 5 5m-5-2q2 0 2 2M7 7l2-1 2 3-1 1q1 2 3 3l1-1 3 2-1 2Q9 16 7 7Z"/></svg></a><a role="link" aria-disabled="true" title="Telegram · незабаром" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3q2-1 1.5 1.5L19.2 20q-.3 1.7-2 .7l-6.7-5q-.9-.7.2-1.7l7-7q.4-.6-.5 0L8 13.4q-1 .6-2 .2L2 12.4q-1.6-.6 0-1.4Z"/></svg></a></div></div>
 <div><h3>Меню</h3><a href="#boiled">Варені раки</a><a href="#live">Живі раки</a><a href="#fish">Риба</a><a href="#sea">Креветки</a></div>
-<div><h3>Покупцям</h3><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a><button id="last" hidden>Моє замовлення</button></div>
+<div><h3>Покупцям</h3><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><a href="./promotions.html">Акції</a><a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a><button id="last" hidden>Моє замовлення</button></div>
 <div><h3>Контакти</h3><a class="call" href="tel:+380660245006">+38 (066) 024-50-06</a><p>Одеса, вул. Мала Арнаутська, 55</p><a href="./contacts.html">Контакти й маршрут →</a><div class="socials"><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a role="link" aria-disabled="true" title="TikTok · незабаром" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2h3.5a5.8 5.8 0 0 0 5.4 5.3v3.6a9 9 0 0 1-5.4-1.8v6.4a6.6 6.6 0 1 1-7.6-6.6v3.7a3 3 0 1 0 4.1 2.9Z"/></svg></a><a role="link" aria-disabled="true" title="Viber · незабаром" aria-label="Viber"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18Q2 17 2 10Q2 2 12 2T22 10Q22 19 12 19H10L6 22Z"/><path stroke-width="1.3" d="M13 5q5 0 5 5m-5-2q2 0 2 2M7 7l2-1 2 3-1 1q1 2 3 3l1-1 3 2-1 2Q9 16 7 7Z"/></svg></a><a role="link" aria-disabled="true" title="Telegram · незабаром" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3q2-1 1.5 1.5L19.2 20q-.3 1.7-2 .7l-6.7-5q-.9-.7.2-1.7l7-7q.4-.6-.5 0L8 13.4q-1 .6-2 .2L2 12.4q-1.6-.6 0-1.4Z"/></svg></a></div></div></div>
 <div class="footnote"><span>© 2026 Раки та Риба</span><span>Демоверсія · Ціни й наявність тестові. Замовлення зберігаються у браузері. Оплата вимкнена.</span></div></div></footer></div>
 
 
 <nav id="dock" aria-label="Мобільна навігація">
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Головна</a>
-<button id="offersBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції</button>
+<a id="offersBtn" href="./promotions.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції</a>
 <button class="cart"><svg><use href="#basket"/></svg>Кошик<b hidden></b></button>
 <a href="#favorites" id="guestFav"><svg><use href="#heart"/></svg>Обране</a>
 <button data-view="orders" aria-label="Мої замовлення"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6"/></svg><span class="long">Мої замовлення</span><span class="short">Замовлення</span></button>
 <button data-view="connect"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-4 1C10 20 4 14 3 7Q2 3 4 3Z"/></svg><span>Зв’язатися</span></button>
 </nav>
-<dialog id="offers" aria-labelledby="offersTitle"><form method="dialog" class="row"><h2 id="offersTitle">Акції</h2><button aria-label="Закрити">✕</button></form><div id="bonus"><h3>500 г у подарунок</h3><p>Замовте 2 кг середніх раків одного рецепта. Отримаєте 2,5 кг за ціною 2 кг.</p></div>
-<div id="discount"><h3>Щочетверга −20%</h3><p>Оформіть замовлення у четвер і отримайте знижку 20% на варених раків. Знижка не поширюється на доставку.</p></div>
-<small>Це демонстраційні пропозиції. У кошику вони не застосовуються.</small></dialog>
+
 <script>
 (()=>{
  if(location.hash==='#contacts')location.replace('./contacts.html')
  const dock=document.getElementById('dock'), count=dock.querySelector('b'), badge=document.getElementById('badge')
  dock.querySelector('.cart').onclick=()=>document.getElementById('bag').click()
- function offers(id){
-   for(const item of document.querySelectorAll('#offers>div'))item.hidden=!!id&&item.id!==id
-   document.getElementById('offers').showModal()
- }
- document.getElementById('desktopDeals').onclick=()=>offers()
- document.getElementById('offersBtn').onclick=()=>offers()
- document.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>offers(b.dataset.deal))
  const rail=document.querySelector('.slides'), controls=document.querySelector('.controls')
  const dots=[...controls.querySelectorAll('.marks button')]
  let pos=0,timer,start,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -267,7 +257,7 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 <button data-view="news">Новини та сповіщення →</button>
 <button data-action="liked">Обране →</button>
 <button data-view="invite">Запросити друга →</button>
-<a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a><div class="profileContacts"><a class="call" href="tel:+380660245006">+38 (066) 024-50-06</a><div class="socials"><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a role="link" aria-disabled="true" title="TikTok · незабаром" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2h3.5a5.8 5.8 0 0 0 5.4 5.3v3.6a9 9 0 0 1-5.4-1.8v6.4a6.6 6.6 0 1 1-7.6-6.6v3.7a3 3 0 1 0 4.1 2.9Z"/></svg></a><a role="link" aria-disabled="true" title="Viber · незабаром" aria-label="Viber"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18Q2 17 2 10Q2 2 12 2T22 10Q22 19 12 19H10L6 22Z"/><path stroke-width="1.3" d="M13 5q5 0 5 5m-5-2q2 0 2 2M7 7l2-1 2 3-1 1q1 2 3 3l1-1 3 2-1 2Q9 16 7 7Z"/></svg></a><a role="link" aria-disabled="true" title="Telegram · незабаром" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3q2-1 1.5 1.5L19.2 20q-.3 1.7-2 .7l-6.7-5q-.9-.7.2-1.7l7-7q.4-.6-.5 0L8 13.4q-1 .6-2 .2L2 12.4q-1.6-.6 0-1.4Z"/></svg></a></div></div></section>
+<a href="./promotions.html">Акції</a><a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a><div class="profileContacts"><a class="call" href="tel:+380660245006">+38 (066) 024-50-06</a><div class="socials"><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a role="link" aria-disabled="true" title="TikTok · незабаром" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2h3.5a5.8 5.8 0 0 0 5.4 5.3v3.6a9 9 0 0 1-5.4-1.8v6.4a6.6 6.6 0 1 1-7.6-6.6v3.7a3 3 0 1 0 4.1 2.9Z"/></svg></a><a role="link" aria-disabled="true" title="Viber · незабаром" aria-label="Viber"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18Q2 17 2 10Q2 2 12 2T22 10Q22 19 12 19H10L6 22Z"/><path stroke-width="1.3" d="M13 5q5 0 5 5m-5-2q2 0 2 2M7 7l2-1 2 3-1 1q1 2 3 3l1-1 3 2-1 2Q9 16 7 7Z"/></svg></a><a role="link" aria-disabled="true" title="Telegram · незабаром" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3q2-1 1.5 1.5L19.2 20q-.3 1.7-2 .7l-6.7-5q-.9-.7.2-1.7l7-7q.4-.6-.5 0L8 13.4q-1 .6-2 .2L2 12.4q-1.6-.6 0-1.4Z"/></svg></a></div></div></section>
 <section id="connect" hidden><h3>Оберіть спосіб зв’язку</h3>
 <a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a>
 <a class="call" href="tel:+380660245006">+38 (066) 024-50-06</a><a href="./contacts.html">Контакти й маршрут →</a>

@@ -5,6 +5,7 @@ const weight=g=>(g/1000).toLocaleString('uk-UA')+' кг'
 const store=localStorage
 let variants=[], selected, grams, revision=0, renderId=0
 let lines=JSON.parse(store.cart||'[]')
+const promotionsPage=!!el('promotions')
 const cartPage=!!el('cartPage'), content=el('content')
 const messages={
   OUT_OF_STOCK:'Бракує раків цього розміру. Зменште вагу або виберіть інший розмір.',
@@ -227,7 +228,7 @@ function toggleFav(v){
  render()
 }
 function render(){
-  if(cartPage)return
+  if(cartPage||promotionsPage)return
   if(productPage){
     if(!selected)return
     el('saveProduct').setAttribute('aria-pressed',favorites.has(selected.product))
@@ -308,7 +309,7 @@ function syncCategory(){
     }
   }
 }
-if(!productPage&&!cartPage){
+if(!productPage&&!cartPage&&!promotionsPage){
 let queued=false
 function queueSync(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;syncCategory()})}}
 window.addEventListener('scroll',queueSync,{passive:true})
@@ -326,7 +327,7 @@ el('liked').onclick=()=>{location.hash='favorites';navigate()}
 el('query').oninput=render
 }else el('liked').onclick=()=>location.assign('./#favorites')
 el('toggle').onclick=()=>el('toggle').setAttribute('aria-expanded',document.querySelector('header').classList.toggle('expanded'))
-if(!productPage&&!cartPage){
+if(!productPage&&!cartPage&&!promotionsPage){
 el('searchBtn').onclick=()=>{
   history.replaceState(null,'','#catalog')
   navigate()
@@ -355,7 +356,7 @@ init().then(()=>{
    const v=variants.find(x=>x.product===(new URLSearchParams(location.search).get('item')==='live'?'live-medium':new URLSearchParams(location.search).get('item')))
    if(v)inspect(v)
    else el('product').innerHTML='<h1>Товар не знайдено</h1><a href="./#catalog">← Повернутися до меню</a>'
- }else if(location.hash)navigate()
+ }else if(!promotionsPage&&location.hash)navigate()
 })
 window.addEventListener('pageshow',event=>{if(event.persisted){
  lines=JSON.parse(store.cart||'[]');el('badge').textContent=lines.length
