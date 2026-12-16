@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--ink:#faf7f3;--line:#ffffff24;--accent:#f47f63;--halo:0 0 9px #ff4a243d,0 0 26px #e537145c,0 0 46px #a616141f;--mist:linear-gradient(130deg,#ffffff0c,transparent 65%),rgba(30,30,32,.81);--blur:blur(15px) saturate(125%)}
+:root{color-scheme:dark;--ink:#faf7f3;--line:#ffffff24;--accent:#f47f63;--halo:0 0 9px #ff4a243d,0 0 26px #e537145c,0 0 46px #a616141f;--mist:rgba(30,30,32,.81);--blur:blur(15px) saturate(125%)}
 body,#pageScroll{background:#080809 url("./gallery/sea-pattern.webp") repeat center top/500px auto;color:var(--ink)}
 body:has(#pageScroll){background:#0e0e0f}
 header,footer,#dock,#catalog #filters,header.expanded nav,#drawer,#memberPanel{
@@ -41,10 +41,11 @@ footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85
 @media(prefers-reduced-motion:reduce){#grid article,#grid .copy span{transition:none}}
 
 /* Keep the fine linework visible through the glass. */
-:root{--frost:blur(1.15px) saturate(110%);--veil:linear-gradient(135deg,#ffffff0b,transparent 52%),linear-gradient(175deg,rgba(42,42,45,.47),rgba(34,34,37,.60))}
+:root{--frost:blur(1.15px) saturate(110%);--veil:rgba(38,38,41,.54)}
 #grid article,.services article,#about,#promotions li,#product .inside,footer,#catalog #filters{
  background:var(--veil);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
-#grid .copy{background:linear-gradient(180deg,#09090b20,transparent 65%)}
+#grid .copy{background:none}
+#grid .choose:hover img{filter:none}
 header{background:linear-gradient(115deg,#ffffff08,transparent 60%),rgba(17,17,20,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("./gallery/sea-pattern.webp") center top/500px auto;opacity:.29;filter:blur(.8px);mix-blend-mode:screen}
 footer{background:linear-gradient(120deg,rgba(27,27,30,.67),rgba(28,28,31,.56))}
