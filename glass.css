@@ -55,10 +55,11 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 footer{background:linear-gradient(120deg,rgba(27,27,30,.67),rgba(28,28,31,.56))}
 @media(max-width:620px){:root{--frost:blur(.75px) saturate(110%)}header::before{background-size:336px auto}}
 
-#themeSwitch{display:inline-grid;place-items:center;position:relative;width:36px;height:36px;min-width:36px;min-height:36px;aspect-ratio:1;flex:none;border-radius:50%;color:inherit}
+#themeSwitch{display:inline-grid;place-items:center;position:relative;width:36px;height:36px;min-width:36px;min-height:36px;aspect-ratio:1;flex:none;border:0;background:none;box-shadow:none;color:inherit}
 @media(pointer:coarse){#themeSwitch::after{content:"";position:absolute;inset:-4px 0}}
 #themeSwitch:hover{color:var(--accent)}
-#themeSwitch:focus-visible{outline:2px solid var(--accent)}
+#themeSwitch:focus{outline:none;box-shadow:none}
+#themeSwitch:focus-visible svg{color:var(--accent);stroke-width:2.6;filter:drop-shadow(0 0 3px currentColor)}
 main>#themeSwitch{float:right}
 #themeSwitch .sun,html[data-theme=dark] #themeSwitch .moon{display:none}
 html[data-theme=dark] #themeSwitch .sun{display:block}
