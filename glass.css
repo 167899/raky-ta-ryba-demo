@@ -1,0 +1,37 @@
+:root{color-scheme:dark;--ink:#faf7f3;--line:#ffffff24;--accent:#ff985e;--mist:linear-gradient(130deg,#ffffff0c,transparent 65%),rgba(30,30,32,.81);--blur:blur(15px) saturate(125%)}
+body,#pageScroll{background:#080809 url("./gallery/sea-pattern.webp") repeat center top/590px auto;color:var(--ink)}
+body:has(#pageScroll){background:#0e0e0f}
+header,footer,#dock,#catalog #filters,header.expanded nav,#drawer,#memberPanel{
+ background:linear-gradient(115deg,#ffffff06,transparent 60%),rgba(17,17,19,.88);
+ -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);border-color:var(--line)}
+header{box-shadow:0 1px #ffffff1f,0 6px 24px #0003}
+footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85)}
+#dock b,#bag b{background:#fff6ee;color:#211a18}
+#bag{background:#ffffff15;box-shadow:inset 0 0 0 1px #ffffff30}
+#bag:hover,#dock .cart svg,.primary{background:linear-gradient(115deg,#cc3d19,#c71c1c);color:white}
+#dock :is(a[aria-current],a:active,button:active),#dock .cart,#desktopDeals,header nav a:hover,header .actions>button:hover,header.expanded .inviteLink,.foot a:hover,#about a,.services small,.services h3 svg,.story a,#product #notice,#promotions li a,main .call,main>a:not(.primary),main small,#profile #demoLogin,#historyList strong,#memberPanel small,#drawer a:hover,#error,#content>button:not(.primary),#drawer .item button:last-child{color:var(--accent)}
+#grid article,.services article,#about,#promotions li,#drawer .item,#historyList article,#product .inside{
+ background:var(--mist);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+ box-shadow:inset 0 1px #ffffff14,0 5px 20px #0003;color:var(--ink);border:1px solid #ffffff20}
+#product .inside{padding:clamp(16px,2vw,30px);border-radius:22px}
+#promotions li:target{border-color:var(--accent)}
+#grid .copy p,#grid .copy small,#info,.story p,#product small,#content>p,#promotions>p,.services article,.foot a,.foot p,.footnote{color:#cecac7}
+.services h3,.foot .logo,.foot .call,#productName,.foot h3{color:var(--ink)}
+#grid .copy span{color:var(--accent)}
+.heart{background:#131315a8;color:white;box-shadow:inset 0 0 0 1px #ffffff40;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+[aria-pressed=true] svg{color:#ff7057}
+#catalog label,#filters button,#sizes button,#recipes a,#drawer .item button:not(:last-child),.profileContacts .socials a{background:#ffffff12;border-color:var(--line);color:var(--ink)}
+#catalog label{background:#232325de}
+#query{color:white}
+#query::placeholder{color:#bebabb}
+#catalog label:focus-within,#filters button:hover,#sizes button:hover{border-color:var(--accent);color:var(--accent)}
+#catalog #filters button[aria-pressed=true],#sizes button[aria-pressed=true],#recipes a[aria-current]{background:#492619;border-color:#f08a52;color:#ffb186;box-shadow:inset 0 0 0 1px #ff88383d}
+#drawer>.row{background:#171719}
+#memberPanel{border-left:1px solid var(--line)}
+#memberPanel::backdrop{background:#0007}
+@media(hover:hover){#grid article:hover{border-color:#ff854ca6;box-shadow:0 0 8px #ff732b36,0 4px 26px #ff471c33,inset 0 0 16px #ff672109}#grid .choose:hover .copy span{text-decoration:none;color:#ffc09c}}
+@media(max-width:620px){body,#pageScroll{background-size:395px auto}#grid .copy span{background:#ff77351c;box-shadow:inset 0 0 0 1px #ff904831}#product .inside{padding:16px 12px}}
+
+#grid article{transition:border-color .22s ease,box-shadow .22s ease}
+#grid article:focus-within:has(:focus-visible),#grid article:active{border-color:#ff854ca6;box-shadow:0 0 8px #ff732b36,0 4px 26px #ff471c33}
+@media(prefers-reduced-motion:reduce){#grid article{transition:none}}
