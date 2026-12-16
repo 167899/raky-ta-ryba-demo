@@ -213,12 +213,35 @@ const menu=[
     "pool": "Добірні"
   },
   {
-    "product": "live",
+    "product": "live-small",
+    "id": "demo-live-small",
+    "recipe": "Живі раки",
+    "title": "Живі раки · Маленькі",
+    "category": "live",
+    "description": "≈40 шт/кг",
+    "image": "live.jpg",
+    "pool": "Маленькі",
+    "size": "Маленькі",
+    "count": "≈40 шт/кг",
+    "priceKopPerKg": 70000,
+    "minG": 1000,
+    "stepG": 500,
+    "stockG": 3000,
+    "prices": {
+      "1000": 70000,
+      "1500": 105000,
+      "2000": 140000,
+      "2500": 175000,
+      "3000": 210000
+    }
+  },
+  {
+    "product": "live-medium",
     "id": "demo-live0",
     "recipe": "Живі раки",
-    "title": "Живі раки",
+    "title": "Живі раки · Середні",
     "category": "live",
-    "description": "Для власного рецепта. Оберіть розмір і вагу.",
+    "description": "27–29 шт/кг",
     "image": "live.jpg",
     "pool": "Середні",
     "size": "Середні",
@@ -234,12 +257,35 @@ const menu=[
     }
   },
   {
-    "product": "live",
+    "product": "live-medium-large",
+    "id": "demo-live-medium-large",
+    "recipe": "Живі раки",
+    "title": "Живі раки · Середньо-великі",
+    "category": "live",
+    "description": "22–23 шт/кг",
+    "image": "live.jpg",
+    "pool": "Середньо-великі",
+    "size": "Середньо-великі",
+    "count": "22–23 шт/кг",
+    "priceKopPerKg": 100000,
+    "minG": 1000,
+    "stepG": 500,
+    "stockG": 3000,
+    "prices": {
+      "1000": 100000,
+      "1500": 150000,
+      "2000": 200000,
+      "2500": 250000,
+      "3000": 300000
+    }
+  },
+  {
+    "product": "live-large",
     "id": "demo-live1",
     "recipe": "Живі раки",
-    "title": "Живі раки",
+    "title": "Живі раки · Великі",
     "category": "live",
-    "description": "Для власного рецепта. Оберіть розмір і вагу.",
+    "description": "16–17 шт/кг",
     "image": "live.jpg",
     "pool": "Великі",
     "size": "Великі",
@@ -260,12 +306,12 @@ const menu=[
     }
   },
   {
-    "product": "live",
+    "product": "live-select",
     "id": "demo-live2",
     "recipe": "Живі раки",
-    "title": "Живі раки",
+    "title": "Живі раки · Добірні",
     "category": "live",
-    "description": "Для власного рецепта. Оберіть розмір і вагу.",
+    "description": "12–13 шт/кг",
     "image": "live.jpg",
     "pool": "Добірні",
     "size": "Добірні",
@@ -281,6 +327,29 @@ const menu=[
       "2500": 362500,
       "3000": 435000,
       "3500": 507500
+    }
+  },
+  {
+    "product": "live-giant",
+    "id": "demo-live-giant",
+    "recipe": "Живі раки",
+    "title": "Живі раки · Гіганти",
+    "category": "live",
+    "description": "9–10 шт/кг",
+    "image": "live.jpg",
+    "pool": "Гіганти",
+    "size": "Гіганти",
+    "count": "9–10 шт/кг",
+    "priceKopPerKg": 175000,
+    "minG": 1000,
+    "stepG": 500,
+    "stockG": 3000,
+    "prices": {
+      "1000": 175000,
+      "1500": 262500,
+      "2000": 350000,
+      "2500": 437500,
+      "3000": 525000
     }
   },
   {
@@ -388,7 +457,7 @@ window.preview=async function(path,data,key){
     if(saved)return JSON.parse(saved)
     const q=JSON.parse(sessionStorage.getItem('quote:'+orderId))
     if(!q)fail('REQUOTE_REQUIRED','Повторіть розрахунок.')
-    const order={orderId,guest:sessionStorage.demoMember!=='yes',status:'pending_manager',totalKop:q.totalKop,createdAt:Date.now(),lines:q.lines.map(line=>{const v=menu.find(item=>item.id===line.variantId);return {...line,label:[v.title,v.size].filter(Boolean).join(' · ')}})}
+    const order={orderId,guest:sessionStorage.demoMember!=='yes',status:'pending_manager',totalKop:q.totalKop,createdAt:Date.now(),lines:q.lines.map(line=>{const v=menu.find(item=>item.id===line.variantId);return {...line,label:[v.title,v.category==='live'?'':v.size].filter(Boolean).join(' · ')}})}
     localStorage['demo:'+orderId]=JSON.stringify(order)
     return order
   }
