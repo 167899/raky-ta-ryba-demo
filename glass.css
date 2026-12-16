@@ -42,7 +42,7 @@ footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85
 
 /* Keep the fine linework visible through the glass. */
 :root{--frost:blur(1.15px) saturate(110%);--veil:linear-gradient(135deg,#ffffff0b,transparent 52%),linear-gradient(175deg,rgba(42,42,45,.47),rgba(34,34,37,.60))}
-#grid article,.services article,#about,#promotions li,#product .inside,footer{
+#grid article,.services article,#about,#promotions li,#product .inside,footer,#catalog #filters{
  background:var(--veil);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
 #grid .copy{background:linear-gradient(180deg,#09090b20,transparent 65%)}
 header{background:linear-gradient(115deg,#ffffff08,transparent 60%),rgba(17,17,20,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
