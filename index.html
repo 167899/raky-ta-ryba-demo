@@ -26,6 +26,19 @@ header #bag{display:none}
 #dock .cart svg{margin-top:-20px;background:var(--red);color:white;width:48px;height:48px;padding:11px;border-radius:50%;box-shadow:0 4px 10px #cc151732}
 #dock b{position:absolute;top:-8px;left:60%;background:var(--ink);color:white;border:2px solid white;border-radius:20px;padding:2px 5px;font-size:11px}
 }
+
+.legalLinks{display:flex;flex-wrap:wrap;gap:10px 24px;margin:22px 0}
+#memberPanel{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100%);max-width:100%;border-radius:22px 0 0 22px;background:#f8f7f2}
+#memberPanel h2{font-size:27px}
+#memberPanel h3{font-size:18px;margin:24px 0 6px}
+#memberPanel p{margin:6px 0 18px}
+#memberPanel button{min-height:44px;font-weight:600}
+#memberPanel form button{width:44px;font-size:22px}
+#memberPanel section>button,#memberPanel section>a{display:block;text-align:left;width:100%;padding:14px 0;border-bottom:1px solid var(--line)}
+#memberPanel small{color:var(--red);display:block;margin:20px 0}
+@media(max-width:1220px){.actions{gap:10px}header .row{gap:9px}header nav{gap:12px;font-size:13px}.logo{font-size:19px}}
+@media(max-width:620px){header .logo{font-size:clamp(13px,4vw,18px);gap:3px}header .actions{gap:3px}header .actions button{min-width:32px;min-height:42px}header .wrap{gap:3px}}
+@media(max-width:355px){header .logo img{width:30px;height:30px}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -40,6 +53,8 @@ header #bag{display:none}
 <div class="row actions">
 <button id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
 <button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
+<button data-view="news" aria-label="Новини та сповіщення"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0M12 2v1"/></svg></button>
+<button data-view="profile" aria-label="Особистий кабінет"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c0-9 18-9 18 0"/></svg></button>
 <button id="bag"><svg><use href="#basket"/></svg> <span>Кошик</span> <b id="badge">0</b></button>
 <button id="toggle" aria-label="Навігація" aria-expanded="false">☰</button></div>
 </div></header>
@@ -61,7 +76,7 @@ header #bag{display:none}
 </div></section>
 <section id="about"><h2>Раки та Риба</h2><p>Ми в Одесі. Уже п’ять років варимо раків під замовлення. Обирайте розмір за кількістю штук у кілограмі. Якщо хочете приготувати їх самі, у меню є й живі раки.</p><a href="#live">Переглянути живих раків →</a></section>
 </main>
-<footer id="contacts"><div class="wrap"><div class="row"><h2>Контакти</h2><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a></div><p>Одеса, Україна</p><button id="last" hidden>Моє замовлення</button><hr>Демоверсія · Ціни та наявність тестові. Кошик і замовлення залишаються у браузері. Оплата вимкнена.</div></footer></div>
+<footer id="contacts"><div class="wrap"><div class="row"><h2>Контакти</h2><a href="https://www.instagram.com/crawfish_fish.odessa/" target="_blank" rel="noopener">Instagram · @crawfish_fish.odessa ↗</a></div><p>Одеса, Україна</p><button id="last" hidden>Моє замовлення</button><div class="legalLinks"><a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a></div><hr>Демоверсія · Ціни та наявність тестові. Кошик і замовлення залишаються у браузері. Оплата вимкнена.</div></footer></div>
 <dialog id="product" aria-labelledby="productName">
 <button id="exit" aria-label="Закрити">×</button><img id="detail" alt="">
 <div class="inside"><h2 id="productName"></h2><p id="info"></p>
@@ -100,6 +115,40 @@ header #bag{display:none}
  window.addEventListener('hashchange',highlight)
  document.addEventListener('click',()=>queueMicrotask(highlight))
  highlight()
+})()
+</script>
+<dialog id="memberPanel" aria-labelledby="memberTitle">
+<form method="dialog" class="row"><h2 id="memberTitle"></h2><button aria-label="Закрити">×</button></form>
+<section id="profile" hidden><small>ДЕМО · ГІСТЬ</small>
+<button data-view="news">Новини та сповіщення →</button>
+<button data-action="liked">Обране →</button>
+<button data-view="invite">Запросити друга →</button>
+<a href="./offer.html">Публічна оферта</a><a href="./privacy.html">Політика конфіденційності</a></section>
+<section id="news" hidden><h3>Новини магазину</h3><p>Поки що новин немає.</p>
+<h3>Мої замовлення</h3><p id="emptyOrders">На цьому пристрої ще немає замовлень.</p>
+<div id="recentOrder" hidden><button data-action="last">Перевірити статус останнього замовлення →</button></div>
+<h3>Особисті пропозиції</h3><p>Нових пропозицій поки немає.</p>
+<button data-view="profile">← Особистий кабінет</button></section>
+<section id="invite" hidden><h3>Знижка за запрошення</h3><p>Програма ще не діє. Після запуску тут з’являться умови знижки та ваше посилання для друзів.</p><button data-view="profile">← Особистий кабінет</button></section>
+</dialog>
+<script>
+(()=>{
+ const panel=document.getElementById('memberPanel')
+ const titles={profile:'Особистий кабінет',news:'Новини та сповіщення',invite:'Запросити друга'}
+ document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
+   const view=button.dataset.view
+   panel.querySelectorAll('section').forEach(section=>section.hidden=section.id!==view)
+   document.getElementById('memberTitle').textContent=titles[view]
+   document.getElementById('recentOrder').hidden=!localStorage.lastOrder
+   document.getElementById('emptyOrders').hidden=!!localStorage.lastOrder
+   if(!panel.open)panel.showModal()
+   panel.scrollTop=0
+   panel.querySelector('form button').focus()
+ })
+ panel.querySelectorAll('[data-action]').forEach(button=>button.onclick=()=>{
+   panel.close()
+   document.getElementById(button.dataset.action).click()
+ })
 })()
 </script>
 </body></html>
