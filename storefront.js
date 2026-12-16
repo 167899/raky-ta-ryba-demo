@@ -5,7 +5,7 @@ const weight=g=>(g/1000).toLocaleString('uk-UA')+' кг'
 const store=localStorage
 let variants=[], selected, grams, revision=0, renderId=0
 let lines=JSON.parse(store.cart||'[]')
-const drawer=el('drawer'), content=el('content')
+const cartPage=!!el('cartPage'), content=el('content')
 const messages={
   OUT_OF_STOCK:'Бракує раків цього розміру. Зменште вагу або виберіть інший розмір.',
   REQUOTE_REQUIRED:'Час розрахунку минув. Відкрийте кошик знову.',
@@ -62,10 +62,12 @@ function open(title){
   el('title').textContent=title
   el('error').textContent=''
   content.replaceChildren()
-  if(!drawer.open)drawer.showModal()
+
   return ++renderId
 }
 async function cart(){
+  if(!cartPage)return location.assign('./cart.html')
+  if(location.search)history.replaceState(null,'','./cart.html')
   const id=open('Кошик')
   if(store.pending){
     const retry=button('Перевірити замовлення',()=>submit(retry))
@@ -78,7 +80,11 @@ async function cart(){
     const v=variant(item.variantId)
     const row=document.createElement('div')
     row.className='item'
-    row.textContent=v.category==='live'?v.title:v.title+' · '+v.size
+    const photo=document.createElement('img')
+    photo.src=v.image;photo.alt=''
+    const name=document.createElement('a')
+    name.href=link(v)
+    name.textContent=v.category==='live'?v.title:v.title+' · '+v.size
     const tools=document.createElement('div')
     tools.className='row'
     const change=g=>{save(lines.flatMap(x=>x!==item?[x]:g?[{...x,weightG:g}]:[]));cart()}
@@ -87,13 +93,13 @@ async function cart(){
     const plus=button('+',()=>change(item.weightG+v.stepG))
     plus.disabled=item.weightG+v.stepG>v.stockG
     tools.append(minus,weight(item.weightG),plus,button('Видалити',()=>change(0)))
-    row.append(tools)
+    row.append(photo,name,tools,document.createElement('strong'))
     content.append(row)
   }
   try{
     const q=await quote(lines)
     if(id!==renderId)return
-    q.lines.forEach((item,i)=>content.children[i].prepend(money(item.subtotalKop)+' · '))
+    q.lines.forEach((item,i)=>content.children[i].lastElementChild.textContent=money(item.subtotalKop))
     const p=document.createElement('p')
     p.textContent='Самовивіз в Одесі · Тестовий покупець. Гроші не списуються.'
     const send=button('Оформити за '+money(q.totalKop),()=>{
@@ -134,8 +140,8 @@ async function lastOrder(id){
   try{showOrder(await api('orders/'+id))}
   catch(e){open('Замовлення');el('error').textContent=e.message}
 }
-el('close').onclick=()=>drawer.close()
-el('last').onclick=()=>{if(sessionStorage.demoMember==='yes')lastOrder(store.demoLastMemberOrder)}
+
+el('last').onclick=()=>{if(sessionStorage.demoMember==='yes')location.assign('./cart.html?last=1')}
 el('bag').onclick=cart
 const productPage=!!el('product')
 if(productPage){
@@ -221,6 +227,7 @@ function toggleFav(v){
  render()
 }
 function render(){
+  if(cartPage)return
   if(productPage){
     if(!selected)return
     el('saveProduct').setAttribute('aria-pressed',favorites.has(selected.product))
@@ -301,7 +308,7 @@ function syncCategory(){
     }
   }
 }
-if(!productPage){
+if(!productPage&&!cartPage){
 let queued=false
 function queueSync(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;syncCategory()})}}
 window.addEventListener('scroll',queueSync,{passive:true})
@@ -319,7 +326,7 @@ el('liked').onclick=()=>{location.hash='favorites';navigate()}
 el('query').oninput=render
 }else el('liked').onclick=()=>location.assign('./#favorites')
 el('toggle').onclick=()=>el('toggle').setAttribute('aria-expanded',document.querySelector('header').classList.toggle('expanded'))
-if(!productPage){
+if(!productPage&&!cartPage){
 el('searchBtn').onclick=()=>{
   history.replaceState(null,'','#catalog')
   navigate()
@@ -338,7 +345,12 @@ async function init(){
   el('last').hidden=!store.demoLastMemberOrder
   render()
 }
+function startCart(){
+ if(new URLSearchParams(location.search).has('last')&&sessionStorage.demoMember==='yes'&&store.demoLastMemberOrder)return lastOrder(store.demoLastMemberOrder)
+ return cart()
+}
 init().then(()=>{
+ if(cartPage)return startCart()
  if(productPage){
    const v=variants.find(x=>x.product===(new URLSearchParams(location.search).get('item')==='live'?'live-medium':new URLSearchParams(location.search).get('item')))
    if(v)inspect(v)
@@ -347,5 +359,6 @@ init().then(()=>{
 })
 window.addEventListener('pageshow',event=>{if(event.persisted){
  lines=JSON.parse(store.cart||'[]');el('badge').textContent=lines.length
+ if(cartPage)return startCart()
  favorites.clear();JSON.parse(store.favorites||'[]').forEach(id=>favorites.add(id));render()
 }})

@@ -17,7 +17,7 @@ const menu=[
     "product": "classic",
     "title": "Класичні раки",
     "category": "boiled",
-    "image": "crayfish.jpg",
+    "image": "gallery/crayfish.jpg",
     "pool": "Середні"
   },
   {
@@ -43,7 +43,7 @@ const menu=[
     "product": "classic",
     "title": "Класичні раки",
     "category": "boiled",
-    "image": "crayfish.jpg",
+    "image": "gallery/crayfish.jpg",
     "pool": "Великі"
   },
   {
@@ -67,7 +67,7 @@ const menu=[
     "product": "classic",
     "title": "Класичні раки",
     "category": "boiled",
-    "image": "crayfish.jpg",
+    "image": "gallery/crayfish.jpg",
     "pool": "Добірні"
   },
   {
@@ -88,7 +88,7 @@ const menu=[
     "product": "cream",
     "title": "Вершкові раки",
     "category": "boiled",
-    "image": "cream.jpg",
+    "image": "gallery/cream.jpg",
     "pool": "Середні"
   },
   {
@@ -114,7 +114,7 @@ const menu=[
     "product": "cream",
     "title": "Вершкові раки",
     "category": "boiled",
-    "image": "cream.jpg",
+    "image": "gallery/cream.jpg",
     "pool": "Великі"
   },
   {
@@ -138,7 +138,7 @@ const menu=[
     "product": "cream",
     "title": "Вершкові раки",
     "category": "boiled",
-    "image": "cream.jpg",
+    "image": "gallery/cream.jpg",
     "pool": "Добірні"
   },
   {
@@ -159,7 +159,7 @@ const menu=[
     "product": "tom",
     "title": "Раки том ям",
     "category": "boiled",
-    "image": "tom.jpg",
+    "image": "gallery/tom.jpg",
     "pool": "Середні"
   },
   {
@@ -185,7 +185,7 @@ const menu=[
     "product": "tom",
     "title": "Раки том ям",
     "category": "boiled",
-    "image": "tom.jpg",
+    "image": "gallery/tom.jpg",
     "pool": "Великі"
   },
   {
@@ -209,7 +209,7 @@ const menu=[
     "product": "tom",
     "title": "Раки том ям",
     "category": "boiled",
-    "image": "tom.jpg",
+    "image": "gallery/tom.jpg",
     "pool": "Добірні"
   },
   {
@@ -219,7 +219,7 @@ const menu=[
     "title": "Живі раки · Маленькі",
     "category": "live",
     "description": "≈40 шт/кг",
-    "image": "live.jpg",
+    "image": "gallery/live.jpg",
     "pool": "Маленькі",
     "size": "Маленькі",
     "count": "≈40 шт/кг",
@@ -242,7 +242,7 @@ const menu=[
     "title": "Живі раки · Середні",
     "category": "live",
     "description": "27–29 шт/кг",
-    "image": "live.jpg",
+    "image": "gallery/live.jpg",
     "pool": "Середні",
     "size": "Середні",
     "count": "27–29 шт/кг",
@@ -263,7 +263,7 @@ const menu=[
     "title": "Живі раки · Середньо-великі",
     "category": "live",
     "description": "22–23 шт/кг",
-    "image": "live.jpg",
+    "image": "gallery/live.jpg",
     "pool": "Середньо-великі",
     "size": "Середньо-великі",
     "count": "22–23 шт/кг",
@@ -286,7 +286,7 @@ const menu=[
     "title": "Живі раки · Великі",
     "category": "live",
     "description": "16–17 шт/кг",
-    "image": "live.jpg",
+    "image": "gallery/live.jpg",
     "pool": "Великі",
     "size": "Великі",
     "count": "16–17 шт/кг",
@@ -312,7 +312,7 @@ const menu=[
     "title": "Живі раки · Добірні",
     "category": "live",
     "description": "12–13 шт/кг",
-    "image": "live.jpg",
+    "image": "gallery/live.jpg",
     "pool": "Добірні",
     "size": "Добірні",
     "count": "12–13 шт/кг",
@@ -336,7 +336,7 @@ const menu=[
     "title": "Живі раки · Гіганти",
     "category": "live",
     "description": "9–10 шт/кг",
-    "image": "live.jpg",
+    "image": "gallery/live.jpg",
     "pool": "Гіганти",
     "size": "Гіганти",
     "count": "9–10 шт/кг",
