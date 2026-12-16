@@ -48,3 +48,13 @@ footer,#dock{border-top:1px solid var(--line);background-color:rgba(21,21,23,.85
 @media(max-width:620px){body,#pageScroll{background-size:395px auto}#product .inside{padding:16px 12px}#grid .copy span{padding:9px 4px}}
 @media(prefers-reduced-motion:reduce){#grid article,#grid .copy:before,#grid .copy span{transition:none}}
 @media(min-width:621px) and (max-width:1240px){#grid .copy .row{flex-direction:column;align-items:stretch}#grid .copy span{width:100%}}
+
+/* Keep the fine linework visible through the glass. */
+:root{--frost:blur(1.15px) saturate(110%);--veil:linear-gradient(135deg,#ffffff0b,transparent 52%),linear-gradient(175deg,rgba(42,42,45,.47),rgba(34,34,37,.60))}
+#grid article,.services article,#about,#promotions li,#product .inside,footer{
+ background:var(--veil);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+#grid .copy{background:linear-gradient(180deg,#09090b20,transparent 65%)}
+header{background:linear-gradient(115deg,#ffffff08,transparent 60%),rgba(17,17,20,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("./gallery/sea-pattern.webp") center top/590px auto;opacity:.29;filter:blur(.8px);mix-blend-mode:screen}
+footer{background:linear-gradient(120deg,rgba(27,27,30,.67),rgba(28,28,31,.56))}
+@media(max-width:620px){:root{--frost:blur(.75px) saturate(110%)}header::before{background-size:395px auto}}
