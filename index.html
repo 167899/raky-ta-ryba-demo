@@ -77,7 +77,9 @@ header #bag{display:none}
 #desktopDeals,#desktopOrders{display:none}
 @media(min-width:981px){
 header .wrap{white-space:nowrap}
-#desktopDeals{display:block;color:var(--red);font-weight:750;padding:10px 0}
+#desktopDeals{display:flex;align-items:center;gap:10px;margin-left:auto;min-height:46px;color:var(--red);font-size:clamp(22px,1.8vw,30px);line-height:1;font-weight:850;letter-spacing:-.035em}
+#desktopDeals span{font-size:1.25em}
+#desktopDeals+#catalog{margin-top:0}
 #desktopDeals:hover{text-decoration:underline;text-underline-offset:4px}
 #desktopOrders{display:flex;align-items:center;gap:6px;min-height:42px;font-size:14px;font-weight:600}
 header nav{gap:clamp(12px,1.45vw,24px)}
@@ -107,7 +109,7 @@ header #bag{padding:10px 12px;gap:6px}
 <div id="pageScroll">
 <header><div class="wrap row">
 <a href="#home" class="logo" aria-label="Раки та Риба, головна"><img src="./brand.svg" width="54" height="54" alt="">РАКИ ТА РИБА</a>
-<nav><a href="#catalog">Меню</a><button id="desktopDeals" aria-haspopup="dialog">Акції</button><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="#contacts">Контакти</a></nav>
+<nav><a href="#catalog">Меню</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про нас</a><button class="inviteLink" data-view="invite">Запросити друга →</button><a href="#contacts">Контакти</a></nav>
 <div class="row actions">
 <button id="searchBtn" aria-label="Пошук"><svg><use href="#lens"/></svg></button>
 <button id="liked" aria-label="Обране"><svg><use href="#heart"/></svg></button>
@@ -136,6 +138,7 @@ header #bag{padding:10px 12px;gap:6px}
 <button class="primary" data-deal="discount">Читати умови акції <span>→</span></button></section>
 </div>
 <div class="controls"><div class="marks"><button aria-label="Банер 1" aria-current="true"></button><button aria-label="Банер 2"></button><button aria-label="Банер 3"></button></div></div></div>
+<button id="desktopDeals" aria-haspopup="dialog">АКЦІЇ <span aria-hidden="true">→</span></button>
 <section id="catalog">
 <div class="row"><h2 id="heading">Наше меню</h2><label><svg><use href="#lens"/></svg><input id="query" type="search" placeholder="Пошук у меню" aria-label="Знайти товар"></label></div>
 <div id="filters"></div><div id="grid"></div>
