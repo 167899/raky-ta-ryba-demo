@@ -183,6 +183,40 @@ function inspect(v){
   const [id,last]=JSON.parse(store.choice||'[]')
   selected=variant(id)?.product===v.product?variant(id):v
   grams=selected.prices[last]&&id===selected.id?last:selected.minG
+  const live=v.category==='live'
+  const options=el('recipes')
+  options.replaceChildren()
+  if(live||v.category==='boiled'){
+    const heading=document.createElement('h3')
+    heading.textContent=live?'Розмір':'Рецепт'
+    options.append(heading)
+    for(const item of unique().filter(x=>x.category===v.category)){
+      const a=document.createElement('a')
+      a.href=link(item)
+      a.textContent=live?item.size:item.recipe
+      if(item.product===v.product)a.setAttribute('aria-current','page')
+      a.addEventListener('click',event=>{
+        if(!plainClick(event))return
+        event.preventDefault()
+        if(selected.product===item.product)return
+        const url=new URL(location.href)
+        url.searchParams.set('item',item.product)
+        history.replaceState(history.state,'',url)
+        options.querySelector('[aria-current]')?.removeAttribute('aria-current')
+        a.setAttribute('aria-current','page')
+        selected=variants.find(x=>x.product===item.product&&x.size===selected.size)||item
+        grams=availableWeight(selected,grams)
+        updateDetails(selected)
+      })
+      options.append(a)
+    }
+  }
+  updateDetails(selected)
+}
+function plainClick(e){
+ return e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey
+}
+function updateDetails(v){
   if(el('detail').getAttribute('src')!==v.image)el('detail').src=v.image
   el('productName').textContent=v.title
   el('detail').alt=v.title
@@ -191,42 +225,6 @@ function inspect(v){
   el('backMenu').textContent='← '+groups[v.category]
   el('storyText').textContent=stories[v.category==='live'?'live':v.product]
   el('how').textContent=(v.category==='live'?'Оберіть вагу. Кількість штук на кілограм орієнтовна. ':v.count?'Оберіть розмір і вагу. Кількість штук на кілограм орієнтовна. ':'Оберіть вагу. ')+ 'Від '+weight(v.minG)+', крок — '+weight(v.stepG)+'. Підсумкова ціна змінюється разом із вагою.'
-  if(v.category==='live'){
-    el('recipes').innerHTML='<h3>Розмір</h3>'
-    for(const item of unique().filter(x=>x.category==='live')){
-      const a=document.createElement('a')
-      a.href=link(item);a.textContent=item.size
-      a.addEventListener('click',event=>{
-        if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
-        event.preventDefault()
-        if(selected.id===item.id)return
-        const url=new URL(location.href)
-        url.searchParams.set('item',item.product)
-        history.replaceState(history.state,'',url)
-        el('recipes').querySelector('[aria-current]')?.removeAttribute('aria-current')
-        a.setAttribute('aria-current','page')
-        grams=availableWeight(item,grams)
-        selected=item
-        el('productName').textContent=item.title
-        document.title=item.title+' — Раки та Риба'
-        if(el('detail').getAttribute('src')!==item.image)el('detail').src=item.image
-        el('detail').alt=item.title
-        el('saveProduct').setAttribute('aria-pressed',favorites.has(item.product))
-        display()
-      })
-      if(item.product===v.product)a.setAttribute('aria-current','page')
-      el('recipes').append(a)
-    }
-  }
-  if(v.category==='boiled'){
-    el('recipes').innerHTML='<h3>Рецепт</h3>'
-    for(const item of unique().filter(x=>x.category==='boiled')){
-      const a=document.createElement('a')
-      a.href=link(item);a.textContent=item.recipe
-      if(item.product===v.product)a.setAttribute('aria-current','page')
-      el('recipes').append(a)
-    }
-  }
   el('saveProduct').onclick=()=>toggleFav(selected)
   render()
   display()
@@ -236,6 +234,15 @@ function card(v){
   const choose=document.createElement('a')
   choose.href=link(v)
   choose.className='choose'
+  if(productPage)choose.addEventListener('click',event=>{
+    if(!plainClick(event))return
+    event.preventDefault()
+    history.replaceState({choice:[selected.id,grams],y:el('pageScroll').scrollTop,winY:window.scrollY},'',location.href)
+    history.pushState({},'',choose.href)
+    inspect(v)
+    el('pageScroll').scrollTop=0
+    window.scrollTo(0,0)
+  })
   choose.innerHTML='<img src="'+v.image+'" alt=""><div class="copy"><h3>'+v.title+'</h3><p'+(v.category==='live'?' style="display:block"':'')+'>'+v.description+'</p><div class="row"><strong>'+(v.category==='boiled'?'від ':'')+money(v.priceKopPerKg)+' <small>/ кг</small></strong><span>Замовити</span></div></div>'
   const heart=button('',()=>toggleFav(v))
   heart.className='heart'
@@ -392,7 +399,20 @@ init().then(()=>{
  }
  if(productPage){
    const v=variants.find(x=>x.product===(new URLSearchParams(location.search).get('item')==='live'?'live-medium':new URLSearchParams(location.search).get('item')))
-   if(v)inspect(v)
+   if(v){
+     inspect(v)
+     window.addEventListener('popstate',event=>{
+       const item=new URLSearchParams(location.search).get('item')
+       const target=variants.find(x=>x.product===(item==='live'?'live-medium':item))
+       if(!target)return
+       if(event.state?.choice)store.choice=JSON.stringify(event.state.choice)
+       inspect(target)
+       if(event.state?.y!=null)requestAnimationFrame(()=>{
+         el('pageScroll').scrollTop=event.state.y
+         window.scrollTo(0,event.state.winY||0)
+       })
+     })
+   }
    else el('product').innerHTML='<h1>Товар не знайдено</h1><a href="./#catalog">← Повернутися до меню</a>'
  }else if(!promotionsPage&&location.hash)navigate()
 })
