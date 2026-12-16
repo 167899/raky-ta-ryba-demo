@@ -8,7 +8,7 @@
 <title>Раки та Риба — раки, риба й морепродукти в Одесі</title>
 <link rel="stylesheet" href="./style.css?v=3">
 <script defer src="./preview.js?v=12"></script>
-<script defer src="./storefront.js?v=13"></script>
+<script defer src="./storefront.js?v=14"></script>
 <style>
 #dock{display:none}
 @media(max-width:980px){
@@ -143,6 +143,23 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 .profileContacts .socials a{width:44px;height:44px;background:#eae9e3;color:var(--ink)}
 .profileContacts .socials a[aria-disabled]{color:#787973}
 .profileContacts .socials a[href]:hover{background:var(--red);color:white}
+</style><style>
+#drawer{position:fixed;inset:0 0 0 auto;z-index:1000;width:min(440px,100%);height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;padding:0 clamp(16px,5vw,26px) calc(26px + env(safe-area-inset-bottom));background:#f8f7f2;border-radius:22px 0 0 22px;box-shadow:-14px 0 50px #19110a29}
+@media(prefers-reduced-motion:no-preference){#drawer:not([hidden]){animation:slideCart .23s ease-out}@keyframes slideCart{from{transform:translateX(100%)}}}
+#drawer>.row{position:sticky;top:0;padding:18px 0 12px;background:#f8f7f2;border-bottom:1px solid var(--line)}
+#drawer h2{font-size:27px;margin:0}
+#drawer #close{width:44px;height:44px;font-size:26px}
+#drawer .item{display:grid;align-items:center;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:14px;margin:0 0 12px;background:white;border:1px solid var(--line);border-radius:18px;font-size:15px}
+#drawer img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#drawer a{font-weight:650;overflow-wrap:anywhere}
+#drawer strong{white-space:nowrap}
+#drawer .item .row{grid-column:1/-1;gap:4px;white-space:nowrap}
+#drawer .item button:not(:last-child){background:#f6f5f0;border-radius:50%}
+#drawer a:hover,#error,#content>button:not(.primary){color:var(--red)}
+#content>p{margin-top:20px;color:#66665f;font-size:14px}
+#drawer .primary{padding:15px}
+#continueCart{display:block;margin:16px auto 0;min-height:44px;font-weight:600}
+@media(max-width:380px){#drawer .item{grid-template-columns:48px 1fr auto;font-size:14px;gap:8px;padding:10px}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -160,7 +177,7 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 <button data-view="news" aria-label="Новини та сповіщення"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20q2 3 4 0M12 2v1"/></svg></button>
 <button id="desktopOrders" data-view="orders" title="Мої замовлення" aria-label="Мої замовлення" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6"/></svg><span>Мої замовлення</span></button>
 <button data-view="profile" aria-label="Особистий кабінет"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c0-9 18-9 18 0"/></svg></button>
-<button id="bag"><svg><use href="#basket"/></svg> <span>Кошик</span> <b id="badge">0</b></button>
+<button id="bag" aria-controls="drawer"><svg><use href="#basket"/></svg> <span>Кошик</span> <b id="badge">0</b></button>
 <button id="toggle" aria-label="Навігація" aria-expanded="false">☰</button></div>
 </div></header>
 <main class="wrap" id="product">
@@ -184,7 +201,7 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
 <nav id="dock" aria-label="Мобільна навігація">
 <a href="./#home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Головна</a>
 <a id="offersBtn" href="./promotions.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>Акції</a>
-<button class="cart"><svg><use href="#basket"/></svg>Кошик<b hidden></b></button>
+<button class="cart" aria-controls="drawer"><svg><use href="#basket"/></svg>Кошик<b hidden></b></button>
 <a href="./#favorites" id="guestFav"><svg><use href="#heart"/></svg>Обране</a>
 <button data-view="orders" aria-label="Мої замовлення"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6"/></svg><span class="long">Мої замовлення</span><span class="short">Замовлення</span></button>
 <button data-view="connect"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-4 1C10 20 4 14 3 7Q2 3 4 3Z"/></svg><span>Зв’язатися</span></button>
@@ -214,6 +231,10 @@ footer{padding:44px 0 24px;background:#191b19;color:#fff}
  highlight()
 })()
 </script>
+<aside id="drawer" aria-labelledby="title" hidden>
+<div class="row"><h2 id="title">Кошик</h2><button id="close" aria-label="Закрити кошик">×</button></div>
+<div id="content" aria-live="polite"></div><p id="error" role="alert"></p>
+<button id="continueCart">← Продовжити покупки</button></aside>
 <dialog id="memberPanel" aria-labelledby="memberTitle">
 <form method="dialog" class="row"><h2 id="memberTitle"></h2><button aria-label="Закрити">×</button></form>
 <section id="profile" hidden><small id="accountState">ДЕМО · ГІСТЬ</small><button id="demoLogin">Увійти в демоакаунт</button>

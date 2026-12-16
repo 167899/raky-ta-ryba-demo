@@ -6,7 +6,7 @@ const store=localStorage
 let variants=[], selected, grams, revision=0, renderId=0
 let lines=JSON.parse(store.cart||'[]')
 const promotionsPage=!!el('promotions')
-const cartPage=!!el('cartPage'), content=el('content')
+const drawer=el('drawer'), content=el('content')
 const messages={
   OUT_OF_STOCK:'Бракує раків цього розміру. Зменште вагу або виберіть інший розмір.',
   REQUOTE_REQUIRED:'Час розрахунку минув. Відкрийте кошик знову.',
@@ -59,7 +59,23 @@ function save(items){
   store.cart=JSON.stringify(lines)
   el('badge').textContent=lines.length
 }
-function open(title){
+let opener
+function closeCart(restore=true){
+ if(drawer.hidden)return
+ drawer.hidden=true
+ if(restore)opener?.focus({preventScroll:true})
+}
+el('close').onclick=el('continueCart').onclick=()=>closeCart()
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()})
+document.addEventListener('pointerdown',e=>{if(!drawer.contains(e.target))closeCart(false)})
+window.addEventListener('pagehide',()=>closeCart(false))
+function showCartPanel(title){
+  if(drawer.hidden){
+    opener=document.activeElement
+    drawer.hidden=false
+    drawer.scrollTop=0
+    el('close').focus({preventScroll:true})
+  }
   el('title').textContent=title
   el('error').textContent=''
   content.replaceChildren()
@@ -67,9 +83,7 @@ function open(title){
   return ++renderId
 }
 async function cart(){
-  if(!cartPage)return location.assign('./cart.html')
-  if(location.search)history.replaceState(null,'','./cart.html')
-  const id=open('Кошик')
+  const id=showCartPanel('Кошик')
   if(store.pending){
     const retry=button('Перевірити замовлення',()=>submit(retry))
     retry.className='primary'
@@ -129,7 +143,7 @@ async function submit(b){
   }
 }
 function showOrder(order){
-  open('Замовлення')
+  showCartPanel('Замовлення')
   const statuses={pending_manager:'Демо · Очікує підтвердження',confirmed:'Підтверджено',cancelled:'Скасовано'}
   content.append('№ '+order.orderId.slice(0,8)+' · '+money(order.totalKop))
   const p=document.createElement('p')
@@ -139,10 +153,10 @@ function showOrder(order){
 }
 async function lastOrder(id){
   try{showOrder(await api('orders/'+id))}
-  catch(e){open('Замовлення');el('error').textContent=e.message}
+  catch(e){showCartPanel('Замовлення');el('error').textContent=e.message}
 }
 
-el('last').onclick=()=>{if(sessionStorage.demoMember==='yes')location.assign('./cart.html?last=1')}
+el('last').onclick=()=>{if(sessionStorage.demoMember==='yes')lastOrder(store.demoLastMemberOrder)}
 el('bag').onclick=cart
 const productPage=!!el('product')
 if(productPage){
@@ -228,7 +242,7 @@ function toggleFav(v){
  render()
 }
 function render(){
-  if(cartPage||promotionsPage)return
+  if(promotionsPage)return
   if(productPage){
     if(!selected)return
     el('saveProduct').setAttribute('aria-pressed',favorites.has(selected.product))
@@ -309,7 +323,7 @@ function syncCategory(){
     }
   }
 }
-if(!productPage&&!cartPage&&!promotionsPage){
+if(!productPage&&!promotionsPage){
 let queued=false
 function queueSync(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;syncCategory()})}}
 window.addEventListener('scroll',queueSync,{passive:true})
@@ -327,7 +341,7 @@ el('liked').onclick=()=>{location.hash='favorites';navigate()}
 el('query').oninput=render
 }else el('liked').onclick=()=>location.assign('./#favorites')
 el('toggle').onclick=()=>el('toggle').setAttribute('aria-expanded',document.querySelector('header').classList.toggle('expanded'))
-if(!productPage&&!cartPage&&!promotionsPage){
+if(!productPage&&!promotionsPage){
 el('searchBtn').onclick=()=>{
   history.replaceState(null,'','#catalog')
   navigate()
@@ -346,12 +360,15 @@ async function init(){
   el('last').hidden=!store.demoLastMemberOrder
   render()
 }
-function startCart(){
- if(new URLSearchParams(location.search).has('last')&&sessionStorage.demoMember==='yes'&&store.demoLastMemberOrder)return lastOrder(store.demoLastMemberOrder)
- return cart()
-}
 init().then(()=>{
- if(cartPage)return startCart()
+ const params=new URLSearchParams(location.search)
+ const panel=params.get('panel')
+ if(panel==='cart'||panel==='last'){
+   params.delete('panel')
+   history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash)
+   if(panel==='last'&&sessionStorage.demoMember==='yes'&&store.demoLastMemberOrder)lastOrder(store.demoLastMemberOrder)
+   else cart()
+ }
  if(productPage){
    const v=variants.find(x=>x.product===(new URLSearchParams(location.search).get('item')==='live'?'live-medium':new URLSearchParams(location.search).get('item')))
    if(v)inspect(v)
@@ -360,6 +377,6 @@ init().then(()=>{
 })
 window.addEventListener('pageshow',event=>{if(event.persisted){
  lines=JSON.parse(store.cart||'[]');el('badge').textContent=lines.length
- if(cartPage)return startCart()
+
  favorites.clear();JSON.parse(store.favorites||'[]').forEach(id=>favorites.add(id));render()
 }})
