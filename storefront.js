@@ -246,7 +246,20 @@ function render(){
   const items=variants.filter((v,i)=>variants.findIndex(x=>x.product===v.product)===i)
     .filter(v=>filter==='favorites'?favorites.has(v.product):filter==='catalog'||filter===v.category)
     .filter(v=>(v.title+' '+v.description).toLowerCase().includes(query))
-  el('grid').replaceChildren(...items.map(card))
+  const grid=el('grid')
+  if(filter==='catalog'){
+    const blocks=[]
+    for(const [category,label] of Object.entries(groups)){
+      if(category==='catalog')continue
+      const matching=items.filter(v=>v.category===category)
+      if(!matching.length)continue
+      const heading=document.createElement('h3')
+      heading.className='categoryTitle'
+      heading.textContent=label
+      blocks.push(heading,...matching.map(card))
+    }
+    grid.replaceChildren(...blocks)
+  }else grid.replaceChildren(...items.map(card))
   if(!items.length)el('grid').textContent=filter==='favorites'?'Натисніть сердечко на фото, щоб зберегти товар.':'Нічого не знайдено. Спробуйте іншу назву.'
 }
 function navigate(){
